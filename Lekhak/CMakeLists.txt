@@ -21,15 +21,21 @@ set(CMAKE_AUTORCC ON)
 #    cmake_policy(SET CMP0071 NEW)
 #endif()
 
+include_directories(./include)
+
 # Source files
 set(SOURCES
-    src/Main.cpp
+    src/main.cpp
+    src/Controller.cpp
+)
+
+set(HEADERS
+    include/Controller.hpp
 )
 
 set(RESOURCE_FILE ./resources/Lekhak.qrc)
 
-qt_add_executable(${PROJECT_NAME}.bin
-    ${SOURCES} ${RESOURCE_FILE}
+qt_add_executable(${PROJECT_NAME}.bin ${SOURCES} ${HEADERS} ${RESOURCE_FILE}
 )
 
 # Add QML module

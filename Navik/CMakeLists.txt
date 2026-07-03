@@ -23,7 +23,7 @@ set(CMAKE_AUTORCC ON)
 
 # Source files
 set(SOURCES
-    src/Main.cpp
+    src/main.cpp
 )
 
 set(RESOURCE_FILE ./resources/Navik.qrc)

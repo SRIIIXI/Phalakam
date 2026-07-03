@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
-import QtQuick.Controls.Material 2.3
+import QtQuick.Dialogs
 
 ApplicationWindow
 {
@@ -10,11 +10,22 @@ ApplicationWindow
     width: 1024
     height: 768
 
-    property int iconheight: 40
-    property int iconwidth: 40
+    property bool isDirty : false
+    property bool isNewFile: true
+
+    property int iconHeight : 40
+    property int iconWidth : 40
+
+    property string currentFile : "untitled.txt"
 
     title: "Lekhak Editor"
-    Material.theme: Material.Dark
+
+    Component.onCompleted:
+    {
+        isDirty = false
+        isNewFile = true
+        title = "Lekhak Editor | untitled.txt"
+    }
 
     Row
     {
@@ -33,8 +44,6 @@ ApplicationWindow
             width: window.width * 0.25
             height: window.height
 
-            Material.theme: Material.Dark;
-
             Column
             {
                 anchors.fill: parent
@@ -46,9 +55,30 @@ ApplicationWindow
 
                     icon
                     {
-                        source: "../images/MenuBlack.png"
-                        //width: iconWidth
-                        //height: iconHeight
+                        source: applicationData.invokeGetIcon("actions/document-new")
+                    }
+
+                    onClicked:
+                    {
+                        // Always check existing content
+
+                        if(isDirty)
+                        {
+                            if(isNewFile)
+                            {
+                                saveAs()
+                            }
+                            else
+                            {
+                                save()
+                            }
+                        }
+
+                        isNewFile = true
+                        isDirty = false
+                        edittext.text = ""
+                        currentFile = "untitled.txt"
+                        window.title = "Lekhak Editor | " + currentFile
                     }
                 }
 
@@ -59,9 +89,12 @@ ApplicationWindow
 
                     icon
                     {
-                        source: "../images/MenuBlack.png"
-                        //width: iconWidth
-                        //height: iconHeight
+                        source: applicationData.invokeGetIcon("actions/document-open")
+                    }
+
+                    onClicked:
+                    {
+                        fileOpenDialog.open()
                     }
                 }
 
@@ -72,9 +105,21 @@ ApplicationWindow
 
                     icon
                     {
-                        source: "../images/MenuBlack.png"
-                        //width: iconWidth
-                        //height: iconHeight
+                        source: applicationData.invokeGetIcon("actions/document-save")
+                    }
+
+                    onClicked:
+                    {
+                        //If this a new file then we need to make the FileDialog accept a file name input
+                        //Don't care about the isDirty flag
+                        if(isNewFile === true)
+                        {
+                            saveAs()
+                        }
+                        else
+                        {
+                            save()
+                        }
                     }
                 }
 
@@ -85,9 +130,12 @@ ApplicationWindow
 
                     icon
                     {
-                        source: "../images/MenuBlack.png"
-                        //width: iconWidth
-                        //height: iconHeight
+                        source: applicationData.invokeGetIcon("actions/document-save-as")
+                    }
+
+                    onClicked:
+                    {
+                        saveAs()
                     }
                 }
 
@@ -103,9 +151,7 @@ ApplicationWindow
 
                     icon
                     {
-                        source: "../images/MenuBlack.png"
-                        //width: iconWidth
-                        //height: iconHeight
+                        source: applicationData.invokeGetIcon("actions/edit-select-all")
                     }
                 }
 
@@ -116,9 +162,7 @@ ApplicationWindow
 
                     icon
                     {
-                        source: "../images/MenuBlack.png"
-                        //width: iconWidth
-                        //height: iconHeight
+                        source: applicationData.invokeGetIcon("actions/edit-copy")
                     }
                 }
 
@@ -129,9 +173,7 @@ ApplicationWindow
 
                     icon
                     {
-                        source: "../images/MenuBlack.png"
-                        //width: iconWidth
-                        //height: iconHeight
+                        source: applicationData.invokeGetIcon("actions/edit-cut")
                     }
                 }
 
@@ -142,9 +184,7 @@ ApplicationWindow
 
                     icon
                     {
-                        source: "../images/MenuBlack.png"
-                        //width: iconWidth
-                        //height: iconHeight
+                        source: applicationData.invokeGetIcon("actions/edit-paste")
                     }
                 }
 
@@ -155,9 +195,7 @@ ApplicationWindow
 
                     icon
                     {
-                        source: "../images/MenuBlack.png"
-                        //width: iconWidth
-                        //height: iconHeight
+                        source: applicationData.invokeGetIcon("actions/edit-undo")
                     }
                 }
 
@@ -168,35 +206,18 @@ ApplicationWindow
 
                     icon
                     {
-                        source: "../images/MenuBlack.png"
-                        //width: iconWidth
-                        //height: iconHeight
+                        source: applicationData.invokeGetIcon("actions/edit-redo")
                     }
                 }
 
                 ItemDelegate
                 {
-                    text: "&Find"
+                    text: "Find and Rep&lace"
                     width: parent.width
 
                     icon
                     {
-                        source: "../images/MenuBlack.png"
-                        //width: iconWidth
-                        //height: iconHeight
-                    }
-                }
-
-                ItemDelegate
-                {
-                    text: "Rep&lace"
-                    width: parent.width
-
-                    icon
-                    {
-                        source: "../images/MenuBlack.png"
-                        //width: iconWidth
-                        //height: iconHeight
+                        source: applicationData.invokeGetIcon("actions/edit-find-replace")
                     }
                 }
 
@@ -207,14 +228,12 @@ ApplicationWindow
 
                 ItemDelegate
                 {
-                    text: "Settin&gs"
+                    text: "Confi&guration"
                     width: parent.width
 
                     icon
                     {
-                        source: "../images/MenuBlack.png"
-                        //width: iconWidth
-                        //height: iconHeight
+                        source: applicationData.invokeGetIcon("actions/configure")
                     }
                 }
 
@@ -225,9 +244,7 @@ ApplicationWindow
 
                     icon
                     {
-                        source: "../images/MenuBlack.png"
-                        //width: iconWidth
-                        //height: iconHeight
+                        source: applicationData.invokeGetIcon("actions/help-about")
                     }
                 }
 
@@ -238,7 +255,24 @@ ApplicationWindow
 
                     icon
                     {
-                        source: "../images/MenuBlack.png"
+                        source: applicationData.invokeGetIcon("actions/system-log-out")
+                    }
+
+                    onClicked:
+                    {
+                        if(isDirty)
+                        {
+                            if(isNewFile)
+                            {
+                                saveAs()
+                            }
+                            else
+                            {
+                                save()
+                            }
+                        }
+
+                        applicationData.invokeExit()
                     }
                 }
             }
@@ -252,8 +286,8 @@ ApplicationWindow
 
             ToolButton
             {
-                width:iconwidth
-                height: iconheight
+                width:iconWidth
+                height: iconHeight
                 anchors.horizontalCenter: parent.horizontalCenter
                 anchors.top: parent.top
                 icon.source : "../images/MenuWhite.png";
@@ -283,6 +317,11 @@ ApplicationWindow
                     id: edittext
                     anchors.fill: parent;
                     anchors.margins: 0
+                    onContentSizeChanged:
+                    {
+                        window.title = "Lekhak Editor | *" + currentFile
+                        isDirty = true
+                    }
                 }
             }
 
@@ -293,6 +332,72 @@ ApplicationWindow
                 anchors.bottom: parent.bottom
                 height: 40
             }
+        }
+    }
+
+    FileDialog
+    {
+        id: fileOpenDialog
+        title: "Select a file"
+        nameFilters: [ "Text files (*.txt)", "All files (*)" ]
+        fileMode: FileDialog.OpenFile
+        onAccepted:
+        {
+            var fl = fileOpenDialog.currentFile
+            console.log(fl)
+
+            if(applicationData.invokeOpenFile(fl))
+            {
+                window.title =  "Lekhak Editor | " + applicationData.invokeGetFileLocalName()
+                edittext.text =  applicationData.invokeGetFileContent();
+            }
+            drawer.close()
+        }
+    }
+
+    FileDialog
+    {
+        id: fileSaveDialog
+        title: "Save file as"
+        nameFilters: [ "Text files (*.txt)", "All files (*)" ]
+        fileMode: FileDialog.SaveFile
+        onAccepted:
+        {
+            var fl = currentFile
+            if (fl)
+            {
+                if (applicationData.invokeSaveFile(fl, edittext.text))
+                {
+                    currentFile = fl
+                    isDirty = false
+                    isNewFile = false
+                    window.title = "Lekhak Editor | " + currentFile
+                }
+                else
+                {
+                    console.log("Save As failed for " + fl)
+                }
+            }
+        }
+    }
+
+    function saveAs()
+    {
+        fileSaveDialog.open()
+    }
+
+    function save()
+    {
+        // Save to the current file
+        if (applicationData.invokeSaveFile(currentFile, edittext.text))
+        {
+            isDirty = false
+            isNewFile = false
+            window.title = "Lekhak Editor | " + currentFile
+        }
+        else
+        {
+            console.log("Save failed for " + currentFile)
         }
     }
 }

@@ -1,20 +1,20 @@
 #include <QGuiApplication>
 #include <QtQml/qqmlapplicationengine.h>
-#include <QtWebEngineQuick/qtwebenginequickglobal.h>
+#include <QIcon>
+#include <QQmlContext>
+#include "Controller.hpp"
 
 int main(int argc, char *argv[])
 {
     Q_INIT_RESOURCE(Lekhak);
-
-    // Initialize WebEngine
-    //QtWebEngineQuick::initialize();
     
     QGuiApplication app(argc, argv);
     app.setOrganizationName("TreOnz");
-    app.setApplicationName("Anveshak Browser");
+    app.setApplicationName("Lekhak Editor");
     
     QQmlApplicationEngine engine;
-    
+    Controller controller(&app);
+
     // Load main QML file
     const QUrl url(QStringLiteral("qrc:///qml/main.qml"));
 
@@ -24,6 +24,7 @@ int main(int argc, char *argv[])
             QCoreApplication::exit(-1);
     }, Qt::QueuedConnection);
     
+    engine.rootContext()->setContextProperty("applicationData", &controller);
     engine.load(url);
     
     return app.exec();
