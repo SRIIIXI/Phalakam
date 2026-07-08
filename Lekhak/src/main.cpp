@@ -14,6 +14,7 @@ int main(int argc, char *argv[])
     
     QQmlApplicationEngine engine;
     Controller controller(&app);
+    engine.rootContext()->setContextProperty("applicationData", &controller);
 
     // Load main QML file
     const QUrl url(QStringLiteral("qrc:///qml/main.qml"));
@@ -24,7 +25,6 @@ int main(int argc, char *argv[])
             QCoreApplication::exit(-1);
     }, Qt::QueuedConnection);
     
-    engine.rootContext()->setContextProperty("applicationData", &controller);
     engine.load(url);
     
     return app.exec();

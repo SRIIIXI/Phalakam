@@ -1,8 +1,6 @@
 <RCC>
     <qresource prefix="/">
         <file>qml/main.qml</file>
-        <file>qml/ConfigurationPage.qml</file>
-        <file>qml/FindReplacePage.qml</file>
         <file>images/MenuWhite.png</file>
         <file>images/MenuBlack.png</file>
     </qresource>

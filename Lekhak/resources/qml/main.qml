@@ -411,9 +411,37 @@ ApplicationWindow
         width: parent.width*0.25
         x: (parent.width - parent.width*0.25)
         modal: true
-        ConfigurationPage
+
+        Column
         {
-            id: cfgpg
+            spacing: 15
+            anchors.centerIn: parent
+
+            Row
+            {
+                spacing: 10
+                Label { text: "Font:" }
+                ComboBox
+                {
+                    id: fontSelector
+                    model: ["Monospace", "Courier", "Arial", "Times New Roman"]
+                    onCurrentTextChanged: window.font = currentText
+                }
+            }
+
+            Row
+            {
+                spacing: 10
+                Label { text: "Show Line Numbers:" }
+                Switch
+                {
+                    id: lineNumberToggle
+                    checked: true
+                    onCheckedChanged: window.toggleLineNumbers(checked)
+                }
+            }
+
+            Button { text: "Close"; onClicked: configuration.close() }
         }
     }
 
@@ -424,9 +452,41 @@ ApplicationWindow
         width: parent.width*0.25
         x: (parent.width - parent.width*0.25)
         modal: true
-        FindReplacePage
+
+        Column
         {
-            id: fdrppg
+            spacing: 10
+            anchors.centerIn: parent
+
+            TextField
+            {
+                id: findField
+                placeholderText: "Find..."
+            }
+
+            Row
+            {
+                spacing: 10
+                Button { text: "Find Next"; onClicked: window.highlightWord(edittext, findField.text) }
+            }
+
+            TextField {
+                id: replaceField
+                placeholderText: "Replace with..."
+            }
+
+            Row
+            {
+                spacing: 10
+                Button { text: "Replace"; onClicked: window.replace(edittext, findField.text, replaceField.text) }
+                Button { text: "Replace All"; onClicked: window.replaceAll(edittext, findField.text, replaceField.text) }
+            }
+
+            Row
+            {
+                spacing: 10
+                Button { text: "Cancel"; onClicked: findreplace.close() }
+            }
         }
     }
 
@@ -450,6 +510,11 @@ ApplicationWindow
         }
     }
 
+    function toggleLineNumbers(toggle)
+    {
+
+    }
+
     function highlightWord(textArea, searchTerm)
     {
         if (!searchTerm || searchTerm.length === 0)
@@ -467,6 +532,20 @@ ApplicationWindow
 
         textArea.textFormat = TextEdit.RichText;
         textArea.text = highlighted;
+    }
+
+    // Replace first occurrence
+    function replaceWord(textArea, searchTerm, replaceTerm)
+    {
+        let regex = new RegExp(searchTerm, "i");
+        textArea.text = textArea.plainText.replace(regex, replaceTerm);
+    }
+
+    // Replace all occurrences
+    function replaceAllWords(textArea, searchTerm, replaceTerm)
+    {
+        let regex = new RegExp(searchTerm, "gi");
+        textArea.text = textArea.plainText.replace(regex, replaceTerm);
     }
 
     function applyFileHighlight(textArea, fileName)
