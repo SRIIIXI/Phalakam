@@ -219,6 +219,12 @@ ApplicationWindow
                     {
                         source: applicationData.invokeGetIcon("actions/edit-find-replace")
                     }
+
+                    onClicked:
+                    {
+                        findreplace.open()
+                        drawer.close()
+                    }
                 }
 
                 MenuSeparator
@@ -234,6 +240,12 @@ ApplicationWindow
                     icon
                     {
                         source: applicationData.invokeGetIcon("actions/configure")
+                    }
+
+                    onClicked:
+                    {
+                        configuration.open()
+                        drawer.close()
                     }
                 }
 
@@ -312,10 +324,21 @@ ApplicationWindow
                 height: parent.height - statusbar.height
                 anchors.margins: 0
 
+                Text
+                {
+                    id: linearea
+                    width: 48
+                    height: parent.height
+                    anchors.left: parent.left
+                    anchors.margins: 0
+                }
+
                 TextArea
                 {
                     id: edittext
-                    anchors.fill: parent;
+                    width: parent.width - linearea.width
+                    height: parent.height;
+                    anchors.right: parent.right
                     anchors.margins: 0
                     onContentSizeChanged:
                     {
@@ -344,12 +367,12 @@ ApplicationWindow
         onAccepted:
         {
             var fl = fileOpenDialog.currentFile
-            console.log(fl)
 
             if(applicationData.invokeOpenFile(fl))
             {
                 window.title =  "Lekhak Editor | " + applicationData.invokeGetFileLocalName()
                 edittext.text =  applicationData.invokeGetFileContent();
+                applyFileHighlight(edittext, applicationData.invokeGetFileLocalName())
             }
             drawer.close()
         }
@@ -381,6 +404,32 @@ ApplicationWindow
         }
     }
 
+    Popup
+    {
+        id: configuration
+        height: parent.height
+        width: parent.width*0.25
+        x: (parent.width - parent.width*0.25)
+        modal: true
+        ConfigurationPage
+        {
+            id: cfgpg
+        }
+    }
+
+    Popup
+    {
+        id: findreplace
+        height: parent.height
+        width: parent.width*0.25
+        x: (parent.width - parent.width*0.25)
+        modal: true
+        FindReplacePage
+        {
+            id: fdrppg
+        }
+    }
+
     function saveAs()
     {
         fileSaveDialog.open()
@@ -398,6 +447,86 @@ ApplicationWindow
         else
         {
             console.log("Save failed for " + currentFile)
+        }
+    }
+
+    function highlightWord(textArea, searchTerm)
+    {
+        if (!searchTerm || searchTerm.length === 0)
+        {
+            textArea.text = textArea.plainText; // reset
+            return;
+        }
+
+        let escaped = searchTerm.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); // regex escape
+        let regex = new RegExp(escaped, "gi");
+
+        let highlighted = textArea.plainText.replace(regex, match =>
+            "<span style='background-color: yellow;'>" + match + "</span>"
+        );
+
+        textArea.textFormat = TextEdit.RichText;
+        textArea.text = highlighted;
+    }
+
+    function applyFileHighlight(textArea, fileName)
+    {
+        let ext = fileName.split('.').pop().toLowerCase();
+
+        switch (ext)
+        {
+        case "ini":
+        case "cfg":
+        case "config":
+        case "yaml":
+        case "toml":
+            {
+                // Highlight key=value or key: value pairs
+                let lines = textArea.text.split("\n");
+                let highlighted = lines.map(line => {
+                    let parts = line.split(/[:=]/);
+                    if (parts.length > 1)
+                                                {
+                        return "<span style='color:blue'>" + parts[0].trim() +
+                               "</span><span style='color:gray'>=</span>" +
+                               "<span style='color:green'>" + parts.slice(1).join("=") + "</span>";
+                    }
+                    return line;
+                }).join("<br>");
+                textArea.textFormat = TextEdit.RichText;
+                textArea.text = highlighted;
+            }
+            break;
+
+        case "csv":
+            {
+                let lines = textArea.text.split("\n");
+                let highlighted = lines.map((line, idx) => {
+                    let parts = line.split(",");
+                    return parts.map(p =>
+                        idx === 0 ? "<b style='color:purple'>" + p + "</b>" : p
+                    ).join("<span style='color:gray'>,</span>");
+                }).join("<br>");
+                textArea.textFormat = TextEdit.RichText;
+                textArea.text = highlighted;
+            }
+            break;
+
+        case "txt":
+            {
+                // Plain text, no special highlighting
+                textArea.textFormat = TextEdit.PlainText;
+                textArea.text = textArea.text;
+            }
+            break;
+
+        default:
+            {
+                // Unknown extension: just show plain text
+                textArea.textFormat = TextEdit.PlainText;
+                textArea.text = textArea.text;
+            }
+            break;
         }
     }
 }

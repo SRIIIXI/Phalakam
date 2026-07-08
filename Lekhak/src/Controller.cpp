@@ -105,5 +105,18 @@ QString Controller::invokeGetFileContent()
 
 bool Controller::invokeSaveFile(QString strFileName, QString strContent)
 {
+    QFile file(strFileName);
+
+    if (!file.open(QIODevice::WriteOnly | QIODevice::Text))
+    {
+        qWarning() << "Failed to open file for writing:" << strFileName;
+        return false;
+    }
+
+    QTextStream out(&file);
+    out.setEncoding(QStringConverter::Utf8); // Ensures proper encoding for ASCII/UTF-8 text
+    out << strContent;
+    file.close();
+
     return true;
 }
