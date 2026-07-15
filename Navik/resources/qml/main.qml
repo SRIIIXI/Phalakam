@@ -47,10 +47,10 @@ ApplicationWindow
                     text: "File Properties"
                     width: parent.width
 
-                    icon
-                    {
-                        source: applicationData.invokeGetIcon("actions/document-open")
-                    }
+                    // icon
+                    // {
+                    //     source: applicationData.invokeGetIcon("actions/document-open")
+                    // }
 
                     onClicked:
                     {
@@ -62,10 +62,10 @@ ApplicationWindow
                     text: "&Save"
                     width: parent.width
 
-                    icon
-                    {
-                        source: applicationData.invokeGetIcon("actions/document-save")
-                    }
+                    // icon
+                    // {
+                    //     source: applicationData.invokeGetIcon("actions/document-save")
+                    // }
 
                     onClicked:
                     {
@@ -87,10 +87,10 @@ ApplicationWindow
                     text: "Find"
                     width: parent.width
 
-                    icon
-                    {
-                        source: applicationData.invokeGetIcon("actions/document-save-as")
-                    }
+                    // icon
+                    // {
+                    //     source: applicationData.invokeGetIcon("actions/document-save-as")
+                    // }
 
                     onClicked:
                     {
@@ -108,10 +108,10 @@ ApplicationWindow
                     text: "S&elect All"
                     width: parent.width
 
-                    icon
-                    {
-                        source: applicationData.invokeGetIcon("actions/edit-select-all")
-                    }
+                    // icon
+                    // {
+                    //     source: applicationData.invokeGetIcon("actions/edit-select-all")
+                    // }
                 }
 
                 ItemDelegate
@@ -119,10 +119,10 @@ ApplicationWindow
                     text: "&Copy"
                     width: parent.width
 
-                    icon
-                    {
-                        source: applicationData.invokeGetIcon("actions/edit-copy")
-                    }
+                    // icon
+                    // {
+                    //     source: applicationData.invokeGetIcon("actions/edit-copy")
+                    // }
                 }
 
                 ItemDelegate
@@ -130,10 +130,10 @@ ApplicationWindow
                     text: "Cu&t"
                     width: parent.width
 
-                    icon
-                    {
-                        source: applicationData.invokeGetIcon("actions/edit-cut")
-                    }
+                    // icon
+                    // {
+                    //     source: applicationData.invokeGetIcon("actions/edit-cut")
+                    // }
                 }
 
                 ItemDelegate
@@ -141,10 +141,10 @@ ApplicationWindow
                     text: "&Paste"
                     width: parent.width
 
-                    icon
-                    {
-                        source: applicationData.invokeGetIcon("actions/edit-paste")
-                    }
+                    // icon
+                    // {
+                    //     source: applicationData.invokeGetIcon("actions/edit-paste")
+                    // }
                 }
 
                 ItemDelegate
@@ -152,10 +152,10 @@ ApplicationWindow
                     text: "Extract"
                     width: parent.width
 
-                    icon
-                    {
-                        source: applicationData.invokeGetIcon("actions/edit-undo")
-                    }
+                    // icon
+                    // {
+                    //     source: applicationData.invokeGetIcon("actions/edit-undo")
+                    // }
                 }
 
                 ItemDelegate
@@ -163,10 +163,10 @@ ApplicationWindow
                     text: "Compress"
                     width: parent.width
 
-                    icon
-                    {
-                        source: applicationData.invokeGetIcon("actions/edit-redo")
-                    }
+                    // icon
+                    // {
+                    //     source: applicationData.invokeGetIcon("actions/edit-redo")
+                    // }
                 }
 
                 ItemDelegate
@@ -174,10 +174,10 @@ ApplicationWindow
                     text: "Rename"
                     width: parent.width
 
-                    icon
-                    {
-                        source: applicationData.invokeGetIcon("actions/edit-find-replace")
-                    }
+                    // icon
+                    // {
+                    //     source: applicationData.invokeGetIcon("actions/edit-find-replace")
+                    // }
 
                     onClicked:
                     {
@@ -195,10 +195,10 @@ ApplicationWindow
                     text: "Confi&guration"
                     width: parent.width
 
-                    icon
-                    {
-                        source: applicationData.invokeGetIcon("actions/configure")
-                    }
+                    // icon
+                    // {
+                    //     source: applicationData.invokeGetIcon("actions/configure")
+                    // }
 
                     onClicked:
                     {
@@ -212,10 +212,10 @@ ApplicationWindow
                     text: "&About"
                     width: parent.width
 
-                    icon
-                    {
-                        source: applicationData.invokeGetIcon("actions/help-about")
-                    }
+                    // icon
+                    // {
+                    //     source: applicationData.invokeGetIcon("actions/help-about")
+                    // }
                 }
 
                 ItemDelegate
@@ -223,10 +223,10 @@ ApplicationWindow
                     text: "E&xit"
                     width: parent.width
 
-                    icon
-                    {
-                        source: applicationData.invokeGetIcon("actions/system-log-out")
-                    }
+                    // icon
+                    // {
+                    //     source: applicationData.invokeGetIcon("actions/system-log-out")
+                    // }
 
                     onClicked:
                     {
@@ -253,6 +253,11 @@ ApplicationWindow
             id: navbar
             height: parent.height
             width: 48
+            padding: 0
+            topPadding: 0
+            bottomPadding: 0
+            leftPadding: 0
+            rightPadding: 0
 
             ToolButton
             {
@@ -269,18 +274,59 @@ ApplicationWindow
             }
         }
 
+        Pane
+        {
+            id: devicelist
+            height: parent.height
+            width: 192
+            anchors.margins: 0
+            padding: 0
+            topPadding: 0
+            bottomPadding: 0
+            leftPadding: 0
+            rightPadding: 0
+
+            Rectangle
+            {
+                anchors.fill: parent
+                color: "lightgrey"
+                anchors.margins: 0
+            }
+        }
+
         Rectangle
         {
             id: clientarea
             height: parent.height
-            width: parent.width - navbar.width
+            width: parent.width - navbar.width - devicelist.width
             anchors.margins: 0
+
+            Pane
+            {
+                id: filepathview
+                width: parent.width
+                anchors.top: parent.top
+                height: 48
+                padding: 0
+                topPadding: 0
+                bottomPadding: 0
+                leftPadding: 0
+                rightPadding: 0
+
+                Rectangle
+                {
+                    anchors.fill: parent
+                    color: "lightgrey"
+                }
+            }
 
             ScrollView
             {
+                id: dirlistview
                 width: parent.width
-                height: parent.height - statusbar.height
+                height: parent.height - statusbar.height - filepathview.height
                 anchors.margins: 0
+                anchors.top: filepathview.bottom
 
                 Text
                 {
@@ -300,8 +346,7 @@ ApplicationWindow
                     anchors.margins: 0
                     onContentSizeChanged:
                     {
-                        window.title = "Lekhak Editor | *" + currentFile
-                        isDirty = true
+                        window.title = "Navik File Explorer"
                     }
                 }
             }
@@ -310,8 +355,18 @@ ApplicationWindow
             {
                 id: statusbar
                 width: parent.width
-                anchors.bottom: parent.bottom
-                height: 40
+                anchors.top: dirlistview.bottom
+                height: 48
+                padding: 0
+                topPadding: 0
+                bottomPadding: 0
+                leftPadding: 0
+                rightPadding: 0
+                Rectangle
+                {
+                    anchors.fill: parent
+                    color: "lightgrey"
+                }
             }
         }
     }
@@ -338,18 +393,6 @@ ApplicationWindow
                     id: fontSelector
                     model: ["Monospace", "Courier", "Arial", "Times New Roman"]
                     onCurrentTextChanged: window.font = currentText
-                }
-            }
-
-            Row
-            {
-                spacing: 10
-                Label { text: "Show Line Numbers:" }
-                Switch
-                {
-                    id: lineNumberToggle
-                    checked: true
-                    onCheckedChanged: window.toggleLineNumbers(checked)
                 }
             }
 
