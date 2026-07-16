@@ -1,7 +1,10 @@
 #include <QGuiApplication>
-#include <QtQml/qqmlapplicationengine.h>
 #include <QIcon>
 #include <QQmlContext>
+#include <QQmlApplicationEngine>
+#include <QQuickStyle> // Required for style setting
+#include <QFontDatabase>
+#include <QFont>
 #include "Controller.hpp"
 
 int main(int argc, char *argv[])
@@ -15,6 +18,10 @@ int main(int argc, char *argv[])
     QQmlApplicationEngine engine;
     Controller controller(&app);
     engine.rootContext()->setContextProperty("applicationData", &controller);
+
+    QQuickStyle::setStyle("Fusion");
+    QFont uxFont("Liberation Sans", 10);
+    QGuiApplication::setFont(uxFont);
 
     // Load main QML file
     const QUrl url(QStringLiteral("qrc:///qml/main.qml"));

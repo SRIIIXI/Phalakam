@@ -10,6 +10,7 @@ find_package(Qt6 REQUIRED COMPONENTS
     Core
     Quick
     Qml
+    QuickControls2
 )
 
 # Enable automatic handling of Qt features
@@ -50,6 +51,7 @@ target_link_libraries(${PROJECT_NAME}.bin PRIVATE
     Qt6::Core
     Qt6::Quick
     Qt6::Qml
+    Qt6::QuickControls2
 )
 
 # Install target (optional)

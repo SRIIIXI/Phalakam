@@ -13,6 +13,9 @@
 #include <QFile>
 #include <QFileInfo>
 #include <QUrl>
+#include <QFontInfo>
+#include <QFontDatabase>
+#include <QFont>
 
 class Controller : public QObject
 {
@@ -33,6 +36,9 @@ public:
     Q_PROPERTY (bool IsDarkTheme READ getIsDarkTheme NOTIFY IsDarkThemeChanged)
     bool getIsDarkTheme();
 
+    Q_PROPERTY (QStringList MonospaceFontList READ getMonospaceFontList NOTIFY MonospaceFontListChanged)
+    QStringList getMonospaceFontList();
+
     void Initialize();
 
 signals:
@@ -43,6 +49,7 @@ signals:
 
     //Data related
     void ChartTitleChanged();
+    void MonospaceFontListChanged();
 
     void iconThemeChanged();
 
@@ -54,6 +61,7 @@ private:
     bool isDarkTheme_;
     QString baseIconPath_;
     QString localFile_;
+    QStringList fontList_;
 };
 
 extern Controller* controllerInstance;

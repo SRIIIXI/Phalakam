@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import QtQuick.Dialogs
+import QtQuick.Controls.Fusion
 
 ApplicationWindow
 {
@@ -15,6 +16,8 @@ ApplicationWindow
 
     property int iconHeight : 40
     property int iconWidth : 40
+
+    font: "Liberation Sans"
 
     property string currentFile : "untitled.txt"
 
@@ -42,6 +45,7 @@ ApplicationWindow
         {
             id: drawer
             width: window.width * 0.25
+            font: "Liberation Sans"
             height: window.height
 
             Column
@@ -53,10 +57,10 @@ ApplicationWindow
                     text: "&New"
                     width: parent.width
 
-                    icon
-                    {
-                        source: applicationData.invokeGetIcon("actions/document-new")
-                    }
+                    // icon
+                    // {
+                    //     source: applicationData.invokeGetIcon("actions/document-new")
+                    // }
 
                     onClicked:
                     {
@@ -87,10 +91,10 @@ ApplicationWindow
                     text: "&Open ..."
                     width: parent.width
 
-                    icon
-                    {
-                        source: applicationData.invokeGetIcon("actions/document-open")
-                    }
+                    // icon
+                    // {
+                    //     source: applicationData.invokeGetIcon("actions/document-open")
+                    // }
 
                     onClicked:
                     {
@@ -103,10 +107,10 @@ ApplicationWindow
                     text: "&Save"
                     width: parent.width
 
-                    icon
-                    {
-                        source: applicationData.invokeGetIcon("actions/document-save")
-                    }
+                    // icon
+                    // {
+                    //     source: applicationData.invokeGetIcon("actions/document-save")
+                    // }
 
                     onClicked:
                     {
@@ -128,10 +132,10 @@ ApplicationWindow
                     text: "Save &As ..."
                     width: parent.width
 
-                    icon
-                    {
-                        source: applicationData.invokeGetIcon("actions/document-save-as")
-                    }
+                    // icon
+                    // {
+                    //     source: applicationData.invokeGetIcon("actions/document-save-as")
+                    // }
 
                     onClicked:
                     {
@@ -149,10 +153,10 @@ ApplicationWindow
                     text: "S&elect All"
                     width: parent.width
 
-                    icon
-                    {
-                        source: applicationData.invokeGetIcon("actions/edit-select-all")
-                    }
+                    // icon
+                    // {
+                    //     source: applicationData.invokeGetIcon("actions/edit-select-all")
+                    // }
                 }
 
                 ItemDelegate
@@ -160,10 +164,10 @@ ApplicationWindow
                     text: "&Copy"
                     width: parent.width
 
-                    icon
-                    {
-                        source: applicationData.invokeGetIcon("actions/edit-copy")
-                    }
+                    // icon
+                    // {
+                    //     source: applicationData.invokeGetIcon("actions/edit-copy")
+                    // }
                 }
 
                 ItemDelegate
@@ -171,10 +175,10 @@ ApplicationWindow
                     text: "Cu&t"
                     width: parent.width
 
-                    icon
-                    {
-                        source: applicationData.invokeGetIcon("actions/edit-cut")
-                    }
+                    // icon
+                    // {
+                    //     source: applicationData.invokeGetIcon("actions/edit-cut")
+                    // }
                 }
 
                 ItemDelegate
@@ -182,10 +186,10 @@ ApplicationWindow
                     text: "&Paste"
                     width: parent.width
 
-                    icon
-                    {
-                        source: applicationData.invokeGetIcon("actions/edit-paste")
-                    }
+                    // icon
+                    // {
+                    //     source: applicationData.invokeGetIcon("actions/edit-paste")
+                    // }
                 }
 
                 ItemDelegate
@@ -193,10 +197,10 @@ ApplicationWindow
                     text: "&Undo"
                     width: parent.width
 
-                    icon
-                    {
-                        source: applicationData.invokeGetIcon("actions/edit-undo")
-                    }
+                    // icon
+                    // {
+                    //     source: applicationData.invokeGetIcon("actions/edit-undo")
+                    // }
                 }
 
                 ItemDelegate
@@ -204,10 +208,10 @@ ApplicationWindow
                     text: "&Redo"
                     width: parent.width
 
-                    icon
-                    {
-                        source: applicationData.invokeGetIcon("actions/edit-redo")
-                    }
+                    // icon
+                    // {
+                    //     source: applicationData.invokeGetIcon("actions/edit-redo")
+                    // }
                 }
 
                 ItemDelegate
@@ -215,10 +219,10 @@ ApplicationWindow
                     text: "Find and Rep&lace"
                     width: parent.width
 
-                    icon
-                    {
-                        source: applicationData.invokeGetIcon("actions/edit-find-replace")
-                    }
+                    // icon
+                    // {
+                    //     source: applicationData.invokeGetIcon("actions/edit-find-replace")
+                    // }
 
                     onClicked:
                     {
@@ -237,10 +241,10 @@ ApplicationWindow
                     text: "Confi&guration"
                     width: parent.width
 
-                    icon
-                    {
-                        source: applicationData.invokeGetIcon("actions/configure")
-                    }
+                    // icon
+                    // {
+                    //     source: applicationData.invokeGetIcon("actions/configure")
+                    // }
 
                     onClicked:
                     {
@@ -254,10 +258,10 @@ ApplicationWindow
                     text: "&About"
                     width: parent.width
 
-                    icon
-                    {
-                        source: applicationData.invokeGetIcon("actions/help-about")
-                    }
+                    // icon
+                    // {
+                    //     source: applicationData.invokeGetIcon("actions/help-about")
+                    // }
                 }
 
                 ItemDelegate
@@ -265,10 +269,10 @@ ApplicationWindow
                     text: "E&xit"
                     width: parent.width
 
-                    icon
-                    {
-                        source: applicationData.invokeGetIcon("actions/system-log-out")
-                    }
+                    // icon
+                    // {
+                    //     source: applicationData.invokeGetIcon("actions/system-log-out")
+                    // }
 
                     onClicked:
                     {
@@ -295,6 +299,11 @@ ApplicationWindow
             id: navbar
             height: parent.height
             width: 48
+            padding: 0
+            topPadding: 0
+            bottomPadding: 0
+            leftPadding: 0
+            rightPadding: 0
 
             ToolButton
             {
@@ -324,7 +333,7 @@ ApplicationWindow
                 height: parent.height - statusbar.height
                 anchors.margins: 0
 
-                Text
+                Label
                 {
                     id: linearea
                     width: 48
@@ -333,13 +342,14 @@ ApplicationWindow
                     anchors.margins: 0
                 }
 
-                TextArea
+                TextEdit
                 {
                     id: edittext
                     width: parent.width - linearea.width
                     height: parent.height;
                     anchors.right: parent.right
                     anchors.margins: 0
+                    color: "black"
                     onContentSizeChanged:
                     {
                         window.title = "Lekhak Editor | *" + currentFile
@@ -354,6 +364,16 @@ ApplicationWindow
                 width: parent.width
                 anchors.bottom: parent.bottom
                 height: 40
+                padding: 0
+                topPadding: 0
+                bottomPadding: 0
+                leftPadding: 0
+                rightPadding: 0
+                Rectangle
+                {
+                    color: "lightgrey"
+                    anchors.fill: parent
+                }
             }
         }
     }
@@ -362,7 +382,7 @@ ApplicationWindow
     {
         id: fileOpenDialog
         title: "Select a file"
-        nameFilters: [ "Text files (*.txt)", "All files (*)" ]
+        nameFilters: [ "Text files (*.txt)", "CSV files (*.csv)", "Configuration files (*.conf)", "INI files (*.ini)", "XML files (*.xml)", "Shell scripts (*.sh)", "All files (*)" ]
         fileMode: FileDialog.OpenFile
         onAccepted:
         {
@@ -382,7 +402,7 @@ ApplicationWindow
     {
         id: fileSaveDialog
         title: "Save file as"
-        nameFilters: [ "Text files (*.txt)", "All files (*)" ]
+        nameFilters: [ "Text files (*.txt)", "CSV files (*.csv)", "Configuration files (*.conf)", "INI files (*.ini)", "XML files (*.xml)", "Shell scripts (*.sh)", "All files (*)" ]
         fileMode: FileDialog.SaveFile
         onAccepted:
         {
@@ -420,19 +440,24 @@ ApplicationWindow
             Row
             {
                 spacing: 10
-                Label { text: "Font:" }
+                Label { text: "Font:"; font: "Liberation Sans" }
                 ComboBox
                 {
+                    font: "Liberation Sans"
                     id: fontSelector
-                    model: ["Monospace", "Courier", "Arial", "Times New Roman"]
-                    onCurrentTextChanged: window.font = currentText
+                    //model: ["Monospace", "Courier", "Arial", "Times New Roman"]
+                    model: applicationData.MonospaceFontList
+                    onCurrentTextChanged:
+                    {
+                        edittext.font = currentText
+                    }
                 }
             }
 
             Row
             {
                 spacing: 10
-                Label { text: "Show Line Numbers:" }
+                Label { text: "Show Line Numbers:"; font: "Liberation Sans" }
                 Switch
                 {
                     id: lineNumberToggle
@@ -441,7 +466,12 @@ ApplicationWindow
                 }
             }
 
-            Button { text: "Close"; onClicked: configuration.close() }
+            Button
+            {
+                text: "Close"
+                font: "Liberation Sans"
+                onClicked: configuration.close()
+            }
         }
     }
 
@@ -467,10 +497,16 @@ ApplicationWindow
             Row
             {
                 spacing: 10
-                Button { text: "Find Next"; onClicked: window.highlightWord(edittext, findField.text) }
+                Button
+                {
+                    text: "Find Next";
+                    font: "Liberation Sans"
+                    onClicked: window.highlightWord(edittext, findField.text)
+                }
             }
 
-            TextField {
+            TextField
+            {
                 id: replaceField
                 placeholderText: "Replace with..."
             }
@@ -478,14 +514,14 @@ ApplicationWindow
             Row
             {
                 spacing: 10
-                Button { text: "Replace"; onClicked: window.replace(edittext, findField.text, replaceField.text) }
-                Button { text: "Replace All"; onClicked: window.replaceAll(edittext, findField.text, replaceField.text) }
+                Button { text: "Replace"; font: "Liberation Sans"; onClicked: window.replace(edittext, findField.text, replaceField.text) }
+                Button { text: "Replace All"; font: "Liberation Sans"; onClicked: window.replaceAll(edittext, findField.text, replaceField.text) }
             }
 
             Row
             {
                 spacing: 10
-                Button { text: "Cancel"; onClicked: findreplace.close() }
+                Button { text: "Close"; font: "Liberation Sans"; onClicked: findreplace.close() }
             }
         }
     }
@@ -512,7 +548,14 @@ ApplicationWindow
 
     function toggleLineNumbers(toggle)
     {
+        if(toggle === true)
+        {
 
+        }
+        else
+        {
+            linearea.text = ""
+        }
     }
 
     function highlightWord(textArea, searchTerm)

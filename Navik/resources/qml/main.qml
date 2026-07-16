@@ -37,6 +37,7 @@ ApplicationWindow
             id: drawer
             width: window.width * 0.25
             height: window.height
+            font: "Liberation Sans"
 
             Column
             {
@@ -230,18 +231,6 @@ ApplicationWindow
 
                     onClicked:
                     {
-                        if(isDirty)
-                        {
-                            if(isNewFile)
-                            {
-                                saveAs()
-                            }
-                            else
-                            {
-                                save()
-                            }
-                        }
-
                         applicationData.invokeExit()
                     }
                 }

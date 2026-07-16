@@ -27,6 +27,25 @@ Controller::Controller(QGuiApplication *appPtr, QObject *parent)
     });
 
     QIcon::setThemeName("Papirus");
+
+    QFontDatabase fontDatabase;
+    QStringList families = fontDatabase.families();
+
+    for (const QString &family : families)
+    {
+        if (fontDatabase.isFixedPitch(family))
+        {
+            fontList_.append(family);
+        }
+    }
+
+    if(fontList_.count() < 1)
+    {
+        fontList_.append("Monospace");
+    }
+
+    emit MonospaceFontListChanged();
+
 }
 
 void Controller::Initialize()
@@ -119,4 +138,9 @@ bool Controller::invokeSaveFile(QString strFileName, QString strContent)
     file.close();
 
     return true;
+}
+
+QStringList Controller::getMonospaceFontList()
+{
+    return fontList_;
 }
