@@ -13,6 +13,8 @@
 #include <QFile>
 #include <QFileInfo>
 #include <QUrl>
+#include "DiskInfo.hpp"
+#include "FileEntryInfo.hpp"
 
 class Controller : public QObject
 {
@@ -23,15 +25,18 @@ public:
 
     Q_INVOKABLE void invokeCancel();
     Q_INVOKABLE void invokeExit();
-    Q_INVOKABLE QString invokeGetIcon(QString strIconName);
     Q_INVOKABLE QString invokeGetAppVersion();
-    Q_INVOKABLE bool invokeOpenFile(QUrl strFileName);
-    Q_INVOKABLE QString invokeGetFileLocalName();
-    Q_INVOKABLE QString invokeGetFileContent();
-    Q_INVOKABLE bool invokeSaveFile(QString strFileName, QString strContent);
+    Q_INVOKABLE QString invokeGetIcon(QString strIconName);
 
     Q_PROPERTY (bool IsDarkTheme READ getIsDarkTheme NOTIFY IsDarkThemeChanged)
     bool getIsDarkTheme();
+
+    Q_PROPERTY (QList<DiskInfo> DiskList READ getDiskList NOTIFY DiskListChanged)
+    QList<DiskInfo> getDiskList();
+
+    Q_PROPERTY (QList<FileEntryInfo> FileEntryList READ getFileEntryList NOTIFY FileEntryListChanged)
+    QList<FileEntryInfo> getFileEntryList();
+
 
     void Initialize();
 
@@ -40,11 +45,12 @@ signals:
     void ThemeChanged();
     void IsDarkThemeChanged();
     void AppVersionChanged();
+    void DiskListChanged();
+    void FileEntryListChanged();
 
-    //Data related
-    void ChartTitleChanged();
-
-    void iconThemeChanged();
+    void iconThemeUpdate();
+    void diskListUpdate();
+    void fileEntryListUpdate();
 
 private slots:
 
@@ -54,6 +60,9 @@ private:
     bool isDarkTheme_;
     QString baseIconPath_;
     QString localFile_;
+    QList<DiskInfo> listofDisks_;
+    QList<FileEntryInfo> listofFileEntries_;
+
 };
 
 extern Controller* controllerInstance;

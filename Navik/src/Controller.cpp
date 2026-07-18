@@ -49,6 +49,11 @@ void Controller::invokeCancel()
 {
 }
 
+void Controller::invokeExit()
+{
+    exit(0);
+}
+
 QString Controller::invokeGetIcon(QString strIconName)
 {
     QString nmsvg = "file://" + baseIconPath_ + strIconName + ".svg";
@@ -62,61 +67,12 @@ QString Controller::invokeGetIcon(QString strIconName)
     return "file://" + baseIconPath_ + strIconName + ".png";
 }
 
-void Controller::invokeExit()
+QList<DiskInfo> Controller::getDiskList()
 {
-    exit(0);
+    return listofDisks_;
 }
 
-bool Controller::invokeOpenFile(QUrl strFileName)
+QList<FileEntryInfo> Controller::getFileEntryList()
 {
-    if(strFileName.isValid())
-    {
-        localFile_ = strFileName.toLocalFile();
-        return true;
-    }
-    else
-    {
-        return false;
-    }
-}
-
-QString Controller::invokeGetFileLocalName()
-{
-    return localFile_;
-}
-
-QString Controller::invokeGetFileContent()
-{
-    QFile file(localFile_);
-
-    if (!file.open(QIODevice::ReadOnly | QIODevice::Text))
-    {
-        return "";
-    }
-
-    QString content;
-
-    QByteArray line = file.readAll();
-
-    content = line.toStdString().c_str();
-
-    return content;
-}
-
-bool Controller::invokeSaveFile(QString strFileName, QString strContent)
-{
-    QFile file(strFileName);
-
-    if (!file.open(QIODevice::WriteOnly | QIODevice::Text))
-    {
-        qWarning() << "Failed to open file for writing:" << strFileName;
-        return false;
-    }
-
-    QTextStream out(&file);
-    out.setEncoding(QStringConverter::Utf8); // Ensures proper encoding for ASCII/UTF-8 text
-    out << strContent;
-    file.close();
-
-    return true;
+    return listofFileEntries_;
 }

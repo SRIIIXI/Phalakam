@@ -1,0 +1,86 @@
+
+#ifndef FILE_ENTRY_INFO_
+#define FILE_ENTRY_INFO_
+#include <QObject>
+#include <QIcon>
+
+class FileEntryInfo
+{
+public:
+    Q_GADGET
+public:
+    QString FileName_;
+public:
+    QString FullPath_;
+public:
+    QString FileSize_;
+public:
+    QString FilePermissions_;
+public:
+    bool IsDirectroy_;
+public:
+    bool IsHidden_;
+public:
+    bool IsSymlink_;
+public:
+    QString FileIcon_;
+
+public:
+    Q_PROPERTY(QString FileName MEMBER FileName_)
+    Q_PROPERTY(QString FullPath MEMBER FullPath_)
+    Q_PROPERTY(QString FileSize MEMBER FileSize_)
+    Q_PROPERTY(QString FilePermissions MEMBER FilePermissions_)
+    Q_PROPERTY(bool IsDirectroy MEMBER IsDirectroy_)
+    Q_PROPERTY(bool IsHidden MEMBER IsHidden_)
+    Q_PROPERTY(bool IsSymlink MEMBER IsSymlink_)
+    Q_PROPERTY(QString FileIcon MEMBER FileIcon_)
+
+public:
+    ~FileEntryInfo()
+    {
+    }
+
+    FileEntryInfo()
+    {
+    }
+
+    FileEntryInfo(QString fname, QString fpath, QString ftype,  QString fperm, bool isdir, bool ishidden, bool isslink, QString ficon)
+    {
+        FileName_ = fname;
+        FullPath_ = fpath;
+        FileSize_ = ftype;
+        FilePermissions_ = fperm;
+        IsDirectroy_ = isdir;
+        IsHidden_ = ishidden;
+        IsSymlink_ = isslink;
+        FileIcon_ = ficon;
+    }
+
+    FileEntryInfo(const FileEntryInfo& other)
+    {
+        FileName_ = other.FileName_;
+        FullPath_ = other.FullPath_;
+        FileSize_ = other.FileSize_;
+        FilePermissions_ = other.FilePermissions_;
+        IsDirectroy_ = other.IsDirectroy_;
+        IsHidden_ = other.IsHidden_;
+        IsSymlink_ = other.IsSymlink_;
+        FileIcon_ = other.FileIcon_;
+    }
+
+    FileEntryInfo& operator = (const FileEntryInfo& other)
+    {
+        FileName_ = other.FileName_;
+        FullPath_ = other.FullPath_;
+        FileSize_ = other.FileSize_;
+        FilePermissions_ = other.FilePermissions_;
+        IsDirectroy_ = other.IsDirectroy_;
+        IsHidden_ = other.IsHidden_;
+        IsSymlink_ = other.IsSymlink_;
+        FileIcon_ = other.FileIcon_;
+        return *this;
+    }
+
+};
+
+#endif

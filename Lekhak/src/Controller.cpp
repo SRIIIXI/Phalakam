@@ -28,12 +28,11 @@ Controller::Controller(QGuiApplication *appPtr, QObject *parent)
 
     QIcon::setThemeName("Papirus");
 
-    QFontDatabase fontDatabase;
-    QStringList families = fontDatabase.families();
+    QStringList families = QFontDatabase::families();
 
     for (const QString &family : families)
     {
-        if (fontDatabase.isFixedPitch(family))
+        if (QFontDatabase::isFixedPitch(family))
         {
             fontList_.append(family);
         }

@@ -33,6 +33,8 @@ set(SOURCES
 # Headers files
 set(HEADERS
     include/Controller.hpp
+    include/DiskInfo.hpp
+    include/FileEntryInfo.hpp
 )
 
 set(RESOURCE_FILE ./resources/Navik.qrc)

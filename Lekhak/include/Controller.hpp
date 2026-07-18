@@ -47,11 +47,9 @@ signals:
     void IsDarkThemeChanged();
     void AppVersionChanged();
 
-    //Data related
-    void ChartTitleChanged();
     void MonospaceFontListChanged();
 
-    void iconThemeChanged();
+    void iconThemeUpdate();
 
 private slots:
 
