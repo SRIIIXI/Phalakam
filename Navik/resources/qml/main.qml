@@ -13,6 +13,12 @@ ApplicationWindow
     property int iconHeight : 40
     property int iconWidth : 40
     property variant diskDevicesModel :  []
+    property variant fileEntriesModel :  []
+
+    property int lastModifiedWidth: 200
+    property int sizeWidth: 100
+    property int permissionWidth: 150
+    property int ownerWidth: 150
 
     title: "Navik File Manager"
 
@@ -20,6 +26,7 @@ ApplicationWindow
     {
         title = "Navik File Manager"
         diskDevicesModel = applicationData.DiskList;
+        fileEntriesModel = applicationData.FileEntryList;
     }
 
     Row
@@ -276,7 +283,7 @@ ApplicationWindow
                 id: filepathview
                 width: parent.width
                 anchors.top: parent.top
-                height: 48
+                height: 36
                 padding: 0
                 topPadding: 0
                 bottomPadding: 0
@@ -286,7 +293,7 @@ ApplicationWindow
                 Rectangle
                 {
                     anchors.fill: parent
-                    color: "lightgrey"
+                    color: "dimgrey"
                 }
             }
 
@@ -301,7 +308,7 @@ ApplicationWindow
                 bottomPadding: 0
                 leftPadding: 0
                 rightPadding: 0
-                anchors.left: parent.let
+                anchors.left: parent.left
                 anchors.top: filepathview.bottom
 
                 Rectangle
@@ -337,6 +344,7 @@ ApplicationWindow
                             {
                                 text:  diskDevicesModel[index].DiskName //model.DiskName
                                 font.pixelSize: 14
+                                font.bold: diskDevicesModel[index].IsSelected === true
                             }
                         }
 
@@ -365,9 +373,69 @@ ApplicationWindow
                 bottomPadding: 0
                 leftPadding: 0
                 rightPadding: 0
+
+                RowLayout
+                {
+                    id: fileListViewHeader
+                    width: parent.width
+                    height: 32
+
+                    CheckBox{}
+                    Button { font: "Liberation Sans"; padding: 0; topPadding: 0; bottomPadding: 0; leftPadding: 0; rightPadding: 0; flat: true; text: "Name"; Layout.fillWidth: true }
+                    Button { font: "Liberation Sans"; padding: 0; topPadding: 0; bottomPadding: 0; leftPadding: 0; rightPadding: 0; flat: true; text: "Last Modified"; Layout.preferredWidth: lastModifiedWidth }
+                    Button { font: "Liberation Sans"; padding: 0; topPadding: 0; bottomPadding: 0; leftPadding: 0; rightPadding: 0; flat: true; text: "Size"; Layout.preferredWidth: sizeWidth }
+                    Button { font: "Liberation Sans"; padding: 0; topPadding: 0; bottomPadding: 0; leftPadding: 0; rightPadding: 0; flat: true; text: "Owner"; Layout.preferredWidth: ownerWidth }
+                    Button { font: "Liberation Sans"; padding: 0; topPadding: 0; bottomPadding: 0; leftPadding: 0; rightPadding: 0; flat: true; text: "Permission"; Layout.preferredWidth: permissionWidth }
+                }
+
                 Rectangle
                 {
-                    anchors.fill: parent
+                    // filler to set the backgroud
+                    width: parent.width
+                    height: dirlistarea.height - fileListViewHeader.height
+                    anchors.top : fileListViewHeader.bottom
+                    anchors.right: parent.right
+                }
+
+                // File list
+                ListView
+                {
+                    id: fileListView
+                    width: parent.width
+                    height: dirlistarea.height - fileListViewHeader.height
+                    anchors.top : fileListViewHeader.bottom
+                    anchors.right: parent.right
+                    clip: true
+
+                    model:fileEntriesModel
+
+                    delegate: Rectangle
+                    {
+                        id: fileListDelegate
+                        height: 32
+                        width: parent.width
+                        anchors.right: parent.right
+
+                        CheckBox{ id: chk;}
+                        Text {  id: col1; anchors.verticalCenter: parent.verticalCenter; elide: Text.ElideRight; text: fileEntriesModel[index].FileName; anchors.left: chk.right; anchors.right: col2.left}
+                        Text {  id: col2; anchors.verticalCenter: parent.verticalCenter; elide: Text.ElideRight; text: fileEntriesModel[index].DateModified; width: lastModifiedWidth; anchors.right: col3.left }
+                        Text {  id: col3; anchors.verticalCenter: parent.verticalCenter; elide: Text.ElideRight; text: fileEntriesModel[index].FileSize; width: sizeWidth; anchors.right: col4.left }
+                        Text {  id: col4; anchors.verticalCenter: parent.verticalCenter; elide: Text.ElideRight; text: fileEntriesModel[index].Owner; width: ownerWidth; anchors.right: col5.left }
+                        Text {  id: col5; anchors.verticalCenter: parent.verticalCenter; elide: Text.ElideRight; text: fileEntriesModel[index].FilePermissions; width: permissionWidth; anchors.right: parent.right}
+
+                        MouseArea
+                        {
+                            onClicked:
+                            {
+
+                            }
+
+                            onDoubleClicked:
+                            {
+
+                            }
+                        }
+                    }
                 }
             }
 
@@ -376,7 +444,7 @@ ApplicationWindow
                 id: statusbar
                 width: parent.width
                 anchors.top: dirlistarea.bottom
-                height: 48
+                height: 36
                 padding: 0
                 topPadding: 0
                 bottomPadding: 0
@@ -385,7 +453,7 @@ ApplicationWindow
                 Rectangle
                 {
                     anchors.fill: parent
-                    color: "lightgrey"
+                    color: "darkgrey"
                 }
             }
         }
@@ -407,16 +475,17 @@ ApplicationWindow
             Row
             {
                 spacing: 10
-                Label { text: "Font:" }
+                Label { text: "Font:"; font: "Liberation Sans"}
                 ComboBox
                 {
                     id: fontSelector
                     model: ["Monospace", "Courier", "Arial", "Times New Roman"]
+                    font: "Liberation Sans"
                     onCurrentTextChanged: window.font = currentText
                 }
             }
 
-            Button { text: "Close"; onClicked: configuration.close() }
+            Button { text: "Close"; font: "Liberation Sans"; onClicked: configuration.close() }
         }
     }
 
@@ -428,6 +497,7 @@ ApplicationWindow
         {
             console.log("Received new device list")
             diskDevicesModel = applicationData.DiskList;
+            fileEntriesModel = applicationData.FileEntryList;
         }
     }
 }

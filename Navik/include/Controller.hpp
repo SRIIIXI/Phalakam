@@ -11,6 +11,7 @@
 #include <QUuid>
 #include <QPalette>
 #include <QFile>
+#include <QDir>
 #include <QFileInfo>
 #include <QUrl>
 #include "DiskInfo.hpp"
@@ -54,6 +55,9 @@ signals:
 private slots:
 
 private:
+    void LoadDirectory(const QString &dirste);
+    QString ConvertPermissionsToString(QFile::Permissions p);
+
     QGuiApplication* app;
     QString appVersion_;
     bool isDarkTheme_;

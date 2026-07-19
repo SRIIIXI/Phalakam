@@ -35,22 +35,27 @@ void Controller::Initialize()
     listofDisks_.clear();
 
     // Fixed entries
-    listofDisks_.append(DiskInfo("Home", "/home/xyz", "Fixed", "home_icon.png"));
-    listofDisks_.append(DiskInfo("File System", "/", "Fixed", "root_icon.png"));
+    listofDisks_.append(DiskInfo("Home", QDir::homePath(), "Fixed", "home_icon.png", true));
+    listofDisks_.append(DiskInfo("File System", "/", "Fixed", "root_icon.png", false));
 
     // TODO: Detect mounted/unmounted disks
     // Example placeholder
-    listofDisks_.append(DiskInfo("DataDisk", "/mnt/data", "Mounted", "disk_icon.png"));
-    listofDisks_.append(DiskInfo("Backup", "/mnt/backup", "Unmounted", "disk_icon.png"));
+    listofDisks_.append(DiskInfo("DataDisk", "/mnt/data", "Mounted", "disk_icon.png", false));
+    listofDisks_.append(DiskInfo("Backup", "/mnt/backup", "Unmounted", "disk_icon.png", false));
 
     // TODO: Detect network drives
-    listofDisks_.append(DiskInfo("NAS", "//192.168.1.100/share", "Network", "network_icon.png"));
+    listofDisks_.append(DiskInfo("NAS", "//192.168.1.100/share", "Network", "network_icon.png", false));
 
     emit IsDarkThemeChanged();
     emit ThemeChanged();
 
     emit DiskListChanged();
     emit reloadDiskList();
+
+    LoadDirectory(QDir::homePath());
+
+    emit FileEntryListChanged();
+    emit reloadFileEntryList();
 }
 
 bool Controller::getIsDarkTheme()
@@ -93,4 +98,78 @@ QList<DiskInfo> Controller::getDiskList()
 QList<FileEntryInfo> Controller::getFileEntryList()
 {
     return listofFileEntries_;
+}
+
+void Controller::LoadDirectory(const QString &dirstr)
+{
+    listofFileEntries_.clear();
+
+    QDir dir(dirstr);
+
+    QFileInfoList entries = dir.entryInfoList(
+        QDir::AllEntries |
+            QDir::NoDotAndDotDot |
+            QDir::Hidden,
+        QDir::DirsFirst |
+            QDir::IgnoreCase |
+            QDir::Name);
+
+    //QFileIconProvider iconProvider;
+
+    for (const QFileInfo &fi : entries)
+    {
+        FileEntryInfo entry;
+
+        entry.FileName_        = fi.fileName();
+        entry.FullPath_        = fi.absoluteFilePath();
+        entry.FileSize_        = fi.isDir()
+                              ? QString()
+                              : QLocale().formattedDataSize(fi.size());
+
+        entry.FilePermissions_ = ConvertPermissionsToString(fi.permissions());      // Replace if you prefer rwxr-xr-x
+        entry.DateModified_    = fi.lastModified().toString("yyyy-MM-dd HH:mm:ss");
+        entry.Owner_           = fi.owner();
+
+        entry.IsDirectroy_     = fi.isDir();
+        entry.IsHidden_        = fi.isHidden();
+        entry.IsSymlink_       = fi.isSymLink();
+
+        if(entry.IsDirectroy_)
+        {
+            entry.FileSize_ = " ";
+            entry.FilePermissions_ = "d" + entry.FilePermissions_;
+        }
+
+        // Your application probably maps this string to an icon.
+        if (fi.isDir())
+            entry.FileIcon_ = "folder";
+        else if (fi.isSymLink())
+            entry.FileIcon_ = "symlink";
+        else
+            entry.FileIcon_ = fi.suffix().toLower();
+
+        entry.IsSelected_ = false;
+
+        listofFileEntries_.append(entry);
+    }
+
+    //foreach (FileEntryInfo f, listofFileEntries_)
+    //{
+    //    qDebug() << f.FileName_ << f.FileSize_ << f.FilePermissions_ << f.Owner_ << "\n";
+    //}
+}
+
+QString Controller::ConvertPermissionsToString(QFile::Permissions p)
+{
+    QString s;
+    s += (p & QFile::ReadOwner)  ? 'r' : '-';
+    s += (p & QFile::WriteOwner) ? 'w' : '-';
+    s += (p & QFile::ExeOwner)   ? 'x' : '-';
+    s += (p & QFile::ReadGroup)  ? 'r' : '-';
+    s += (p & QFile::WriteGroup) ? 'w' : '-';
+    s += (p & QFile::ExeGroup)   ? 'x' : '-';
+    s += (p & QFile::ReadOther)  ? 'r' : '-';
+    s += (p & QFile::WriteOther) ? 'w' : '-';
+    s += (p & QFile::ExeOther)   ? 'x' : '-';
+    return s;
 }
