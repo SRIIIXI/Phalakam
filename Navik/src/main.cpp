@@ -17,6 +17,7 @@ int main(int argc, char *argv[])
     
     QQmlApplicationEngine engine;
     Controller controller(&app);
+    controller.Initialize();
     engine.rootContext()->setContextProperty("applicationData", &controller);
 
     QQuickStyle::setStyle("Fusion");

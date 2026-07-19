@@ -21,7 +21,7 @@ Controller::Controller(QGuiApplication *appPtr, QObject *parent)
     }
 
     QIcon::setThemeSearchPaths({
-        "/usr/local/share/mydesktop/icons",
+        "/usr/local/share/phalakam/icons",
         "/usr/local/share/icons",
         "/usr/share/icons"
     });
@@ -31,8 +31,26 @@ Controller::Controller(QGuiApplication *appPtr, QObject *parent)
 
 void Controller::Initialize()
 {
+
+    listofDisks_.clear();
+
+    // Fixed entries
+    listofDisks_.append(DiskInfo("Home", "/home/xyz", "Fixed", "home_icon.png"));
+    listofDisks_.append(DiskInfo("File System", "/", "Fixed", "root_icon.png"));
+
+    // TODO: Detect mounted/unmounted disks
+    // Example placeholder
+    listofDisks_.append(DiskInfo("DataDisk", "/mnt/data", "Mounted", "disk_icon.png"));
+    listofDisks_.append(DiskInfo("Backup", "/mnt/backup", "Unmounted", "disk_icon.png"));
+
+    // TODO: Detect network drives
+    listofDisks_.append(DiskInfo("NAS", "//192.168.1.100/share", "Network", "network_icon.png"));
+
     emit IsDarkThemeChanged();
     emit ThemeChanged();
+
+    emit DiskListChanged();
+    emit reloadDiskList();
 }
 
 bool Controller::getIsDarkTheme()

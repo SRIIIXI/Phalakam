@@ -12,13 +12,14 @@ ApplicationWindow
 
     property int iconHeight : 40
     property int iconWidth : 40
-
+    property variant diskDevicesModel :  []
 
     title: "Navik File Manager"
 
     Component.onCompleted:
     {
         title = "Navik File Manager"
+        diskDevicesModel = applicationData.DiskList;
     }
 
     Row
@@ -35,7 +36,7 @@ ApplicationWindow
         Drawer
         {
             id: drawer
-            width: window.width * 0.25
+            width: 240
             height: window.height
             font: "Liberation Sans"
 
@@ -263,31 +264,11 @@ ApplicationWindow
             }
         }
 
-        Pane
-        {
-            id: devicelist
-            height: parent.height
-            width: 192
-            anchors.margins: 0
-            padding: 0
-            topPadding: 0
-            bottomPadding: 0
-            leftPadding: 0
-            rightPadding: 0
-
-            Rectangle
-            {
-                anchors.fill: parent
-                color: "lightgrey"
-                anchors.margins: 0
-            }
-        }
-
         Rectangle
         {
             id: clientarea
             height: parent.height
-            width: parent.width - navbar.width - devicelist.width
+            width: parent.width - navbar.width
             anchors.margins: 0
 
             Pane
@@ -309,34 +290,84 @@ ApplicationWindow
                 }
             }
 
-            ScrollView
+            Pane
             {
-                id: dirlistview
-                width: parent.width
+                id: devicelist
+                height: parent.height
+                width: 192
+                anchors.margins: 0
+                padding: 0
+                topPadding: 0
+                bottomPadding: 0
+                leftPadding: 0
+                rightPadding: 0
+                anchors.left: parent.let
+                anchors.top: filepathview.bottom
+
+                Rectangle
+                {
+                    anchors.fill: parent
+                    color : "lightgrey"
+                }
+
+                ListView
+                {
+                    id: diskListView
+                    anchors.fill: parent
+                    model: diskDevicesModel
+
+                    delegate: Item
+                    {
+                        width: parent.width
+                        height: 40
+
+                        Row
+                        {
+                            anchors.verticalCenter: parent.verticalCenter
+                            spacing: 8
+
+                            //Image
+                            //{
+                            //    source: model.DiskIcon
+                            //    width: 24
+                            //    height: 24
+                            //}
+
+                            Text
+                            {
+                                text:  diskDevicesModel[index].DiskName //model.DiskName
+                                font.pixelSize: 14
+                            }
+                        }
+
+                        MouseArea
+                        {
+                            anchors.fill: parent
+                            onClicked:
+                            {
+                                //fileViewRoot.folder = applicationData.DiskList.ResourceString
+                            }
+                        }
+                    }
+                }
+            }
+
+            Pane
+            {
+                id: dirlistarea
+                width: parent.width - 192
                 height: parent.height - statusbar.height - filepathview.height
                 anchors.margins: 0
                 anchors.top: filepathview.bottom
-
-                Text
+                anchors.right: parent.right
+                padding: 0
+                topPadding: 0
+                bottomPadding: 0
+                leftPadding: 0
+                rightPadding: 0
+                Rectangle
                 {
-                    id: linearea
-                    width: 48
-                    height: parent.height
-                    anchors.left: parent.left
-                    anchors.margins: 0
-                }
-
-                TextArea
-                {
-                    id: edittext
-                    width: parent.width - linearea.width
-                    height: parent.height;
-                    anchors.right: parent.right
-                    anchors.margins: 0
-                    onContentSizeChanged:
-                    {
-                        window.title = "Navik File Explorer"
-                    }
+                    anchors.fill: parent
                 }
             }
 
@@ -344,7 +375,7 @@ ApplicationWindow
             {
                 id: statusbar
                 width: parent.width
-                anchors.top: dirlistview.bottom
+                anchors.top: dirlistarea.bottom
                 height: 48
                 padding: 0
                 topPadding: 0
@@ -389,4 +420,14 @@ ApplicationWindow
         }
     }
 
+    Connections
+    {
+        target: applicationData
+
+        function onReloadDiskList()
+        {
+            console.log("Received new device list")
+            diskDevicesModel = applicationData.DiskList;
+        }
+    }
 }

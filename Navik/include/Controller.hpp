@@ -37,7 +37,6 @@ public:
     Q_PROPERTY (QList<FileEntryInfo> FileEntryList READ getFileEntryList NOTIFY FileEntryListChanged)
     QList<FileEntryInfo> getFileEntryList();
 
-
     void Initialize();
 
 signals:
@@ -48,9 +47,9 @@ signals:
     void DiskListChanged();
     void FileEntryListChanged();
 
-    void iconThemeUpdate();
-    void diskListUpdate();
-    void fileEntryListUpdate();
+    void reloadIconTheme();
+    void reloadDiskList();
+    void reloadFileEntryList();
 
 private slots:
 

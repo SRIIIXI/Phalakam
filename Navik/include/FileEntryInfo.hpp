@@ -17,6 +17,8 @@ public:
 public:
     QString FilePermissions_;
 public:
+    QString DateModified_;
+public:
     bool IsDirectroy_;
 public:
     bool IsHidden_;
@@ -30,6 +32,7 @@ public:
     Q_PROPERTY(QString FullPath MEMBER FullPath_)
     Q_PROPERTY(QString FileSize MEMBER FileSize_)
     Q_PROPERTY(QString FilePermissions MEMBER FilePermissions_)
+    Q_PROPERTY(QString DateModified MEMBER DateModified_)
     Q_PROPERTY(bool IsDirectroy MEMBER IsDirectroy_)
     Q_PROPERTY(bool IsHidden MEMBER IsHidden_)
     Q_PROPERTY(bool IsSymlink MEMBER IsSymlink_)
@@ -44,7 +47,7 @@ public:
     {
     }
 
-    FileEntryInfo(QString fname, QString fpath, QString ftype,  QString fperm, bool isdir, bool ishidden, bool isslink, QString ficon)
+    FileEntryInfo(QString fname, QString fpath, QString ftype,  QString fperm, QString dmod, bool isdir, bool ishidden, bool isslink, QString ficon)
     {
         FileName_ = fname;
         FullPath_ = fpath;
@@ -54,6 +57,7 @@ public:
         IsHidden_ = ishidden;
         IsSymlink_ = isslink;
         FileIcon_ = ficon;
+        DateModified_ = dmod;
     }
 
     FileEntryInfo(const FileEntryInfo& other)
@@ -66,6 +70,7 @@ public:
         IsHidden_ = other.IsHidden_;
         IsSymlink_ = other.IsSymlink_;
         FileIcon_ = other.FileIcon_;
+        DateModified_ = other.DateModified_;
     }
 
     FileEntryInfo& operator = (const FileEntryInfo& other)
@@ -78,6 +83,7 @@ public:
         IsHidden_ = other.IsHidden_;
         IsSymlink_ = other.IsSymlink_;
         FileIcon_ = other.FileIcon_;
+        DateModified_ = other.DateModified_;
         return *this;
     }
 
