@@ -28,6 +28,7 @@ public:
     Q_INVOKABLE void invokeExit();
     Q_INVOKABLE QString invokeGetAppVersion();
     Q_INVOKABLE QString invokeGetIcon(QString strIconName);
+    Q_INVOKABLE void invokeLoadDirectory(const QString &dirste);
 
     Q_PROPERTY (bool IsDarkTheme READ getIsDarkTheme NOTIFY IsDarkThemeChanged)
     bool getIsDarkTheme();
@@ -38,6 +39,10 @@ public:
     Q_PROPERTY (QList<FileEntryInfo> FileEntryList READ getFileEntryList NOTIFY FileEntryListChanged)
     QList<FileEntryInfo> getFileEntryList();
 
+    Q_PROPERTY (QString CurrentPath READ getCurrentPath WRITE setCurrentPath NOTIFY CurrentPathChanged)
+    QString getCurrentPath();
+    void setCurrentPath(const QString &str);
+
     void Initialize();
 
 signals:
@@ -47,6 +52,7 @@ signals:
     void AppVersionChanged();
     void DiskListChanged();
     void FileEntryListChanged();
+    void CurrentPathChanged();
 
     void reloadIconTheme();
     void reloadDiskList();
@@ -65,6 +71,7 @@ private:
     QString localFile_;
     QList<DiskInfo> listofDisks_;
     QList<FileEntryInfo> listofFileEntries_;
+    QString currentPath_;
 
 };
 

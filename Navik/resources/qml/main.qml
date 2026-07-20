@@ -14,6 +14,7 @@ ApplicationWindow
     property int iconWidth : 40
     property variant diskDevicesModel :  []
     property variant fileEntriesModel :  []
+    property string  breadcrumbstring: applicationData.CurrentPath;
 
     property int lastModifiedWidth: 200
     property int sizeWidth: 100
@@ -27,6 +28,7 @@ ApplicationWindow
         title = "Navik File Manager"
         diskDevicesModel = applicationData.DiskList;
         fileEntriesModel = applicationData.FileEntryList;
+        breadcrumbstring = applicationData.CurrentPath;
     }
 
     Row
@@ -56,10 +58,30 @@ ApplicationWindow
                     text: "File Properties"
                     width: parent.width
 
-                    // icon
-                    // {
-                    //     source: applicationData.invokeGetIcon("actions/document-open")
-                    // }
+                    icon
+                    {
+                        source: "../images/dummy.svg"
+                    }
+
+                    onClicked:
+                    {
+                    }
+                }
+
+                MenuSeparator
+                {
+                    width: parent.width
+                }
+
+                ItemDelegate
+                {
+                    text: "&New Directory ..."
+                    width: parent.width
+
+                    icon
+                    {
+                        source: "../images/dummy.svg"
+                    }
 
                     onClicked:
                     {
@@ -68,26 +90,16 @@ ApplicationWindow
 
                 ItemDelegate
                 {
-                    text: "&Save"
+                    text: "&New File ..."
                     width: parent.width
 
-                    // icon
-                    // {
-                    //     source: applicationData.invokeGetIcon("actions/document-save")
-                    // }
+                    icon
+                    {
+                        source: "../images/dummy.svg"
+                    }
 
                     onClicked:
                     {
-                        //If this a new file then we need to make the FileDialog accept a file name input
-                        //Don't care about the isDirty flag
-                        if(isNewFile === true)
-                        {
-                            saveAs()
-                        }
-                        else
-                        {
-                            save()
-                        }
                     }
                 }
 
@@ -96,10 +108,10 @@ ApplicationWindow
                     text: "Find"
                     width: parent.width
 
-                    // icon
-                    // {
-                    //     source: applicationData.invokeGetIcon("actions/document-save-as")
-                    // }
+                    icon
+                    {
+                        source: "../images/dummy.svg"
+                    }
 
                     onClicked:
                     {
@@ -117,10 +129,10 @@ ApplicationWindow
                     text: "S&elect All"
                     width: parent.width
 
-                    // icon
-                    // {
-                    //     source: applicationData.invokeGetIcon("actions/edit-select-all")
-                    // }
+                    icon
+                    {
+                        source: "../images/dummy.svg"
+                    }
                 }
 
                 ItemDelegate
@@ -128,10 +140,10 @@ ApplicationWindow
                     text: "&Copy"
                     width: parent.width
 
-                    // icon
-                    // {
-                    //     source: applicationData.invokeGetIcon("actions/edit-copy")
-                    // }
+                    icon
+                    {
+                        source: "../images/dummy.svg"
+                    }
                 }
 
                 ItemDelegate
@@ -139,10 +151,10 @@ ApplicationWindow
                     text: "Cu&t"
                     width: parent.width
 
-                    // icon
-                    // {
-                    //     source: applicationData.invokeGetIcon("actions/edit-cut")
-                    // }
+                    icon
+                    {
+                        source: "../images/dummy.svg"
+                    }
                 }
 
                 ItemDelegate
@@ -150,10 +162,10 @@ ApplicationWindow
                     text: "&Paste"
                     width: parent.width
 
-                    // icon
-                    // {
-                    //     source: applicationData.invokeGetIcon("actions/edit-paste")
-                    // }
+                    icon
+                    {
+                        source: "../images/dummy.svg"
+                    }
                 }
 
                 ItemDelegate
@@ -161,10 +173,10 @@ ApplicationWindow
                     text: "Extract"
                     width: parent.width
 
-                    // icon
-                    // {
-                    //     source: applicationData.invokeGetIcon("actions/edit-undo")
-                    // }
+                    icon
+                    {
+                        source: "../images/dummy.svg"
+                    }
                 }
 
                 ItemDelegate
@@ -172,10 +184,10 @@ ApplicationWindow
                     text: "Compress"
                     width: parent.width
 
-                    // icon
-                    // {
-                    //     source: applicationData.invokeGetIcon("actions/edit-redo")
-                    // }
+                    icon
+                    {
+                        source: "../images/dummy.svg"
+                    }
                 }
 
                 ItemDelegate
@@ -183,10 +195,10 @@ ApplicationWindow
                     text: "Rename"
                     width: parent.width
 
-                    // icon
-                    // {
-                    //     source: applicationData.invokeGetIcon("actions/edit-find-replace")
-                    // }
+                    icon
+                    {
+                        source: "../images/dummy.svg"
+                    }
 
                     onClicked:
                     {
@@ -204,10 +216,10 @@ ApplicationWindow
                     text: "Confi&guration"
                     width: parent.width
 
-                    // icon
-                    // {
-                    //     source: applicationData.invokeGetIcon("actions/configure")
-                    // }
+                    icon
+                    {
+                        source: "../images/dummy.svg"
+                    }
 
                     onClicked:
                     {
@@ -221,10 +233,10 @@ ApplicationWindow
                     text: "&About"
                     width: parent.width
 
-                    // icon
-                    // {
-                    //     source: applicationData.invokeGetIcon("actions/help-about")
-                    // }
+                    icon
+                    {
+                        source: "../images/dummy.svg"
+                    }
                 }
 
                 ItemDelegate
@@ -232,10 +244,10 @@ ApplicationWindow
                     text: "E&xit"
                     width: parent.width
 
-                    // icon
-                    // {
-                    //     source: applicationData.invokeGetIcon("actions/system-log-out")
-                    // }
+                    icon
+                    {
+                        source: "../images/dummy.svg"
+                    }
 
                     onClicked:
                     {
@@ -293,7 +305,50 @@ ApplicationWindow
                 Rectangle
                 {
                     anchors.fill: parent
-                    color: "dimgrey"
+                    color: "darkgrey"
+                    anchors.verticalCenter: parent.verticalCenter
+
+                    Rectangle
+                    {
+                        id: spacer
+                        width: 10
+                        height: parent.height
+                        color: "transparent"
+                        anchors.left: parent.left
+                        anchors.verticalCenter: parent.verticalCenter
+                    }
+
+                    Rectangle
+                    {
+                        width: parent.width - spacer.width
+                        height: parent.height
+                        color: "transparent"
+                        anchors.verticalCenter: parent.verticalCenter
+                        anchors.right: parent.right
+
+                        Row
+                        {
+                            id: breadcrumbRow
+                            anchors.verticalCenter: parent.verticalCenter
+                            Repeater
+                            {
+                                model: breadcrumbstring.split('/')
+                                delegate: Row
+                                {
+                                    Text
+                                    {
+                                        text: modelData
+                                        MouseArea
+                                        {
+                                            anchors.fill: parent
+                                            onClicked: navigateTo(buildPathUpTo(index))
+                                        }
+                                    }
+                                    Text { text: "/" ; visible: index < breadcrumbRow.children.length - 1 }
+                                }
+                            }
+                        }
+                    }
                 }
             }
 
@@ -333,12 +388,19 @@ ApplicationWindow
                             anchors.verticalCenter: parent.verticalCenter
                             spacing: 8
 
-                            //Image
-                            //{
-                            //    source: model.DiskIcon
-                            //    width: 24
-                            //    height: 24
-                            //}
+                            Rectangle
+                            {
+                                height: 10
+                                width: 10
+                                color: "transparent"
+                            }
+
+                            Image
+                            {
+                                source: "../images/dummy.svg"
+                                width: 24
+                                height: 24
+                            }
 
                             Text
                             {
@@ -425,14 +487,16 @@ ApplicationWindow
 
                         MouseArea
                         {
+                            anchors.fill: parent
                             onClicked:
                             {
-
+                                console.log("Clicked")
                             }
 
                             onDoubleClicked:
                             {
-
+                                console.log("Double Clicked")
+                                applicationData.invokeLoadDirectory(fileEntriesModel[index].FullPath);
                             }
                         }
                     }
@@ -495,9 +559,15 @@ ApplicationWindow
 
         function onReloadDiskList()
         {
-            console.log("Received new device list")
             diskDevicesModel = applicationData.DiskList;
             fileEntriesModel = applicationData.FileEntryList;
+            breadcrumbstring = applicationData.CurrentPath;
+        }
+
+        function onReloadFileEntryList()
+        {
+            fileEntriesModel = applicationData.FileEntryList;
+            breadcrumbstring = applicationData.CurrentPath;
         }
     }
 }

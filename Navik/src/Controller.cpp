@@ -27,11 +27,11 @@ Controller::Controller(QGuiApplication *appPtr, QObject *parent)
     });
 
     QIcon::setThemeName("Papirus");
+    setCurrentPath(QDir::homePath());
 }
 
 void Controller::Initialize()
 {
-
     listofDisks_.clear();
 
     // Fixed entries
@@ -56,6 +56,17 @@ void Controller::Initialize()
 
     emit FileEntryListChanged();
     emit reloadFileEntryList();
+
+    emit CurrentPathChanged();
+}
+
+void Controller::invokeLoadDirectory(const QString &dirste)
+{
+    LoadDirectory(dirste);
+    currentPath_ = dirste;
+    emit FileEntryListChanged();
+    emit reloadFileEntryList();
+    emit CurrentPathChanged();
 }
 
 bool Controller::getIsDarkTheme()
@@ -75,6 +86,17 @@ void Controller::invokeCancel()
 void Controller::invokeExit()
 {
     exit(0);
+}
+
+QString Controller::getCurrentPath()
+{
+    return currentPath_;
+}
+
+void Controller::setCurrentPath(const QString &str)
+{
+    currentPath_ = str;
+    emit CurrentPathChanged();
 }
 
 QString Controller::invokeGetIcon(QString strIconName)
@@ -152,11 +174,6 @@ void Controller::LoadDirectory(const QString &dirstr)
 
         listofFileEntries_.append(entry);
     }
-
-    //foreach (FileEntryInfo f, listofFileEntries_)
-    //{
-    //    qDebug() << f.FileName_ << f.FileSize_ << f.FilePermissions_ << f.Owner_ << "\n";
-    //}
 }
 
 QString Controller::ConvertPermissionsToString(QFile::Permissions p)
