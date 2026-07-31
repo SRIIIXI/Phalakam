@@ -112,6 +112,22 @@ QString Controller::invokeGetIcon(QString strIconName)
     return "file://" + baseIconPath_ + strIconName + ".png";
 }
 
+void Controller::invokeProcessBreadCrumb(const quint32 index)
+{
+    QStringList tokens =  currentPath_.split('/', Qt::SkipEmptyParts);
+
+    QString temp = "/";
+
+    for(int idx = 0; idx < index; idx++)
+    {
+        temp += tokens.at(idx) + "/";
+    }
+
+    temp = temp.replace("//", "/");
+
+    invokeLoadDirectory(temp);
+}
+
 QList<DiskInfo> Controller::getDiskList()
 {
     return listofDisks_;
@@ -135,8 +151,6 @@ void Controller::LoadDirectory(const QString &dirstr)
         QDir::DirsFirst |
             QDir::IgnoreCase |
             QDir::Name);
-
-    //QFileIconProvider iconProvider;
 
     for (const QFileInfo &fi : entries)
     {

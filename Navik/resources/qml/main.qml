@@ -341,7 +341,7 @@ ApplicationWindow
                                         MouseArea
                                         {
                                             anchors.fill: parent
-                                            onClicked: navigateTo(buildPathUpTo(index))
+                                            onClicked: applicationData.invokeProcessBreadCrumb(index)
                                         }
                                     }
                                     Text { text: "/" ; visible: index < breadcrumbRow.children.length - 1 }

@@ -29,6 +29,7 @@ public:
     Q_INVOKABLE QString invokeGetAppVersion();
     Q_INVOKABLE QString invokeGetIcon(QString strIconName);
     Q_INVOKABLE void invokeLoadDirectory(const QString &dirste);
+    Q_INVOKABLE void invokeProcessBreadCrumb(const quint32 index);
 
     Q_PROPERTY (bool IsDarkTheme READ getIsDarkTheme NOTIFY IsDarkThemeChanged)
     bool getIsDarkTheme();
