@@ -214,3 +214,17 @@
 <br>make clean
 <br>cd ..
 <br>rm -rf build/
+
+## libxml2
+<br>cd /root/external/libxml2
+<br>fetch https://gitlab.gnome.org/GNOME/libxml2/-/archive/v2.15.4/libxml2-v2.15.4.zip
+<br>unzip libxml2-v2.15.4.zip
+<br>cd libxml2-v2.15.4
+<br>mkdir -p build
+<br>cd build
+<br>cmake .. -DCMAKE_C_COMPILER=clang -DCMAKE_C_FLAGS="-O2 -pipe" -DCMAKE_INSTALL_PREFIX=/usr/local -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON -DLIBXML2_WITH_PYTHON=OFF -DLIBXML2_WITH_TESTS=OFF -DLIBXML2_WITH_PROGRAMS=OFF -DLIBXML2_WITH_LZMA=OFF -DLIBXML2_WITH_ZLIB=ON
+<br>make -j"$(sysctl -n hw.ncpu)"
+<br>make install
+<br>make clean
+<br>cd ..
+<br>rm -rf build/
