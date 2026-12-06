@@ -1,9 +1,4 @@
-mkdir build && cd build
-cmake -G Ninja .. \
-  -DGIT_INSTALL_PREFIX=/usr/local \
-  -DZLIB_ROOT=/usr/local \
-  -DOPENSSL_ROOT=/usr/local \
-  -DCURL_ROOT=/usr/local
+cmake -G Ninja .. -DGIT_INSTALL_PREFIX=/usr/local -DZLIB_ROOT=/usr/local -DOPENSSL_ROOT=/usr/local -DCURL_ROOT=/usr/local -DCMAKE_BUILD_TYPE=Release
 
 # Build
 cmake --build . --target git_build

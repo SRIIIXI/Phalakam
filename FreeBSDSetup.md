@@ -82,7 +82,7 @@
 <br>fetch https://github.com/SRIIIXI/Phalakam/blob/main/perl/CMakeLists.txt
 <br>mkdir build
 <br>cd build
-<br>cmake ..
+<br>cmake .. -DCMAKE_BUILD_TYPE=Release
 <br>cmake --build .
 <br>cmake --install .
 <br>cd ..
@@ -130,3 +130,13 @@
 <br>clean clean
 <br>cd ..
 <br>rm -rf build/
+
+### Git
+<br>cd /root/external/git
+<br>fetch https://github.com/git/git/archive/refs/heads/master.zip
+<br>unzip master.zip
+<br>cd  git-master
+<br>fetch https://github.com/SRIIIXI/Phalakam/blob/main/git/CMakeLists.txt
+<br>mkdir build
+<br>cd build
+<br>cmake -G Ninja .. -DGIT_INSTALL_PREFIX=/usr/local -DZLIB_ROOT=/usr/local -DOPENSSL_ROOT=/usr/local -DCURL_ROOT=/usr/local -DCMAKE_BUILD_TYPE=Release
