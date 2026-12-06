@@ -71,6 +71,8 @@
 <br>make
 <br>make install
 <br>make clean
+<br>cd ..
+<br>rm -rf build/
 
 ### PERL
 <br>cd /root/external/perl
@@ -105,13 +107,26 @@
 <br>cd /root/external/curl
 <br>fetch https://github.com/curl/curl/archive/refs/heads/master.zip
 <br>unzip master.zip
-<br>cd curl-master
+<br> cd curl-master
 <br>mkdir build
 <br>cd build
 <br>cmake .. -DCMAKE_INSTALL_PREFIX=/usr/local -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_PREFIX_PATH=/usr/local -DOPENSSL_ROOT_DIR=/usr/local -DZLIB_ROOT=/usr/local -DCURL_USE_OPENSSL=ON -DCURL_ZLIB=ON -DCURL_USE_LIBPSL=OFF -DCURL_USE_LIBSSH2=OFF -DCURL_USE_GSSAPI=OFF -DUSE_LIBIDN2=OFF -DUSE_NGHTTP2=OFF -DCURL_BROTLI=OFF -DCURL_ZSTD=OFF -DBUILD_CURL_EXE=ON -DBUILD_SHARED_LIBS=ON -DBUILD_STATIC_LIBS=ON -DBUILD_EXAMPLES=OFF -DBUILD_TESTING=OFF -DBUILD_LIBCURL_DOCS=OFF -DBUILD_MISC_DOCS=OFF
 <br>make
 <br>make install
 <br>make clean
+<br>cd ..
+<br>rm -rf build/
 
-
-
+### Ninja
+<br>cd /root/external/ninja
+<br>fetch https://github.com/ninja-build/ninja/archive/refs/heads/master.zip
+<br>unzip master.zip
+<br>cd  ninja-master
+<br>mkdir build
+<br>cd build
+<br>cmake .. -DCMAKE_PREFIX_PATH=/usr/local -DBUILD_TESTING=OFF -DCMAKE_BUILD_TYPE=Release
+<br>make
+<br>make install
+<br>clean clean
+<br>cd ..
+<br>rm -rf build/
