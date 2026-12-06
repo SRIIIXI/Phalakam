@@ -50,6 +50,11 @@
 <br>For example for building CMake create the path /root/external/cmake
 <br>Create the per package directories
 
+### Enforce Clang as the system compiler
+<br>CC=clang
+<br>CXX=clang++
+<br>CPP=clang-cpp
+
 ### CMake
 <br>cd /root/external/cmake
 <br>fetch https://github.com/Kitware/CMake/releases/download/v4.5.1/cmake-4.5.1.tar.gz
@@ -82,7 +87,7 @@
 <br>fetch https://github.com/SRIIIXI/Phalakam/blob/main/perl/CMakeLists.txt
 <br>mkdir build
 <br>cd build
-<br>cmake .. -DCMAKE_BUILD_TYPE=Release
+<br>cmake ..
 <br>cmake --build .
 <br>cmake --install .
 <br>cd ..
@@ -140,3 +145,8 @@
 <br>mkdir build
 <br>cd build
 <br>cmake -G Ninja .. -DGIT_INSTALL_PREFIX=/usr/local -DZLIB_ROOT=/usr/local -DOPENSSL_ROOT=/usr/local -DCURL_ROOT=/usr/local -DCMAKE_BUILD_TYPE=Release
+<br>make
+<br>make install
+<br>clean clean
+<br>cd ..
+<br>rm -rf build/
