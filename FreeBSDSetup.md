@@ -83,3 +83,10 @@
 <br>make
 <br>make install
 <br>make clean
+
+### OpenSSL
+<br>cd /root/external/curl
+<br>fetch https://github.com/openssl/openssl/archive/refs/heads/master.zip
+<br>unzip master.zip
+<br>cd openssl-master
+<br>
