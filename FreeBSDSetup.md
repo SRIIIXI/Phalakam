@@ -72,6 +72,19 @@
 <br>make install
 <br>make clean
 
+### PERL
+<br>cd /root/external/perl
+<br>fetch https://github.com/Perl/perl5/archive/refs/heads/blead.zip
+<br>unzip blead.zip
+<br>cd perl5-blead
+
+### OpenSSL
+<br>cd /root/external/curl
+<br>fetch https://github.com/openssl/openssl/archive/refs/heads/master.zip
+<br>unzip master.zip
+<br>cd openssl-master
+<br>
+
 ### CURL
 <br>cd /root/external/curl
 <br>fetch https://github.com/curl/curl/archive/refs/heads/master.zip
@@ -84,9 +97,5 @@
 <br>make install
 <br>make clean
 
-### OpenSSL
-<br>cd /root/external/curl
-<br>fetch https://github.com/openssl/openssl/archive/refs/heads/master.zip
-<br>unzip master.zip
-<br>cd openssl-master
-<br>
+
+
