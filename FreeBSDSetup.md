@@ -91,7 +91,15 @@
 <br>fetch https://github.com/openssl/openssl/archive/refs/heads/master.zip
 <br>unzip master.zip
 <br>cd openssl-master
-<br>
+<br>fetch https://github.com/SRIIIXI/Phalakam/blob/main/openssl/CMakeLists.txt
+<br>mkdir build
+<br>cd build
+<br>cmake .. -DCMAKE_PREFIX_PATH=/usr/local -DOPENSSL_INSTALL_PREFIX=/usr/local -DZLIB_ROOT=/usr/local -DCMAKE_BUILD_TYPE=Release
+<br>cmake --build .
+<br>cmake --build . --target openssl_install
+<br>cmake --build . --target openssl_clean
+<br>cd ..
+<br>rm -rf build/
 
 ### CURL
 <br>cd /root/external/curl
