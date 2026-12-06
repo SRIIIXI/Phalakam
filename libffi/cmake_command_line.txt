@@ -1,0 +1,11 @@
+cmake -S cmake/libffi -B build/libffi \
+  -DCMAKE_C_COMPILER=clang \
+  -DCMAKE_C_FLAGS="-O2 -pipe" \
+  -DCMAKE_INSTALL_PREFIX=/root/external/libffi/stage \
+  -DLIBFFI_SRC_DIR=/root/external/libffi/third_party/libffi
+
+cmake --build build/libffi
+
+cmake --install build/libffi
+
+cmake --build build/libffi --target clean
