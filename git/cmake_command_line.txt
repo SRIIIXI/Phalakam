@@ -1,0 +1,15 @@
+mkdir build && cd build
+cmake -G Ninja .. \
+  -DGIT_INSTALL_PREFIX=/usr/local \
+  -DZLIB_ROOT=/usr/local \
+  -DOPENSSL_ROOT=/usr/local \
+  -DCURL_ROOT=/usr/local
+
+# Build
+cmake --build . --target git_build
+
+# Install
+cmake --build . --target git_install
+
+# Clean
+cmake --build . --target git_clean
