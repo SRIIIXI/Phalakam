@@ -190,11 +190,25 @@
 <br>cd /root/external/libffi
 <br>fetch -o libffi.tar.gz https://github.com/libffi/libffi/releases/download/v3.8.3/libffi-3.8.3.tar.gz
 <br>tar -xzf libffi-3.8.3.tar.gz
-<br> cd libffi-3.8.3
+<br>cd libffi-3.8.3
 <br>mkdir -p build
 <br>fetch https://github.com/SRIIIXI/Phalakam/blob/main/libffi/CMakeLists.txt
 <br>cd build
 <br> cmake .. -DCMAKE_C_COMPILER=clang -DCMAKE_C_FLAGS="-O2 -pipe" -DCMAKE_INSTALL_PREFIX=/usr/local -DCMAKE_BUILD_TYPE=Release
+<br>make -j"$(sysctl -n hw.ncpu)"
+<br>make install
+<br>make clean
+<br>cd ..
+<br>rm -rf build/
+
+## expat
+<br>cd /root/external/expat
+<br>fetch https://github.com/libexpat/libexpat/releases/download/R_2_11_0/expat-2.11.0.tar.gz
+<br>tar -xvxf expat-2.11.0.tar.gz
+<br>cd expat-2.11.0
+<br>mkdir -p build
+<br>cd build
+<br>cmake .. -DCMAKE_C_COMPILER=clang -DCMAKE_C_FLAGS="-O2 -pipe" -DCMAKE_INSTALL_PREFIX=/usr/local -DCMAKE_BUILD_TYPE=Release -DEXPAT_BUILD_TESTS=OFF -DEXPAT_BUILD_EXAMPLES=OFF  -DEXPAT_BUILD_DOCS=OFF
 <br>make -j"$(sysctl -n hw.ncpu)"
 <br>make install
 <br>make clean
