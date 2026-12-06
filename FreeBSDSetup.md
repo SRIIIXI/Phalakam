@@ -185,3 +185,18 @@
 ### Step 5: Verify pkg-config output
 <br>find /root/external/libdrm/stage -maxdepth 4 | sort
 <br>PKG_CONFIG_PATH=/root/external/libdrm/stage/libdata/pkgconfig pkg-config --cflags --libs libdrm
+
+## libffi
+<br>cd /root/external/libffi
+<br>fetch -o libffi.tar.gz https://github.com/libffi/libffi/releases/download/v3.8.3/libffi-3.8.3.tar.gz
+<br>tar -xzf libffi-3.8.3.tar.gz
+<br> cd libffi-3.8.3
+<br>mkdir -p build
+<br>fetch https://github.com/SRIIIXI/Phalakam/blob/main/libffi/CMakeLists.txt
+<br>cd build
+<br> cmake .. -DCMAKE_C_COMPILER=clang -DCMAKE_C_FLAGS="-O2 -pipe" -DCMAKE_INSTALL_PREFIX=/usr/local -DCMAKE_BUILD_TYPE=Release
+<br>make -j"$(sysctl -n hw.ncpu)"
+<br>make install
+<br>make clean
+<br>cd ..
+<br>rm -rf build/
