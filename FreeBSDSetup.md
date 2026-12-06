@@ -183,4 +183,5 @@
 <br>ctest --test-dir build/libdrm
 <br>cmake --install build/libdrm
 ### Step 5: Verify pkg-config output
+<br>find /root/external/libdrm/stage -maxdepth 4 | sort
 <br>PKG_CONFIG_PATH=/root/external/libdrm/stage/libdata/pkgconfig pkg-config --cflags --libs libdrm

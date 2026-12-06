@@ -2,6 +2,9 @@
 #ifndef LIBDRM_CONFIG_H
 #define LIBDRM_CONFIG_H
 
+#cmakedefine MAJOR_IN_SYSMACROS
+#cmakedefine MAJOR_IN_MKDEV
+
 #cmakedefine01 UDEV
 #cmakedefine01 HAVE_SECURE_GETENV
 #cmakedefine01 HAVE_OPEN_MEMSTREAM
@@ -10,8 +13,6 @@
 #cmakedefine01 HAVE_SYS_SYSCTL_H
 #cmakedefine01 HAVE_SYS_SELECT_H
 #cmakedefine01 HAVE_ALLOCA_H
-#cmakedefine01 MAJOR_IN_SYSMACROS
-#cmakedefine01 MAJOR_IN_MKDEV
 #cmakedefine01 HAVE_VISIBILITY
 #cmakedefine01 HAVE_BIG_ENDIAN
 
