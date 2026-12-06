@@ -1,0 +1,28 @@
+/* config.h.in - generated from CMakeLists.txt for libdrm 2.4.134 */
+#ifndef LIBDRM_CONFIG_H
+#define LIBDRM_CONFIG_H
+
+#cmakedefine01 UDEV
+#cmakedefine01 HAVE_SECURE_GETENV
+#cmakedefine01 HAVE_OPEN_MEMSTREAM
+#cmakedefine01 HAVE_LIBDRM_ATOMIC_PRIMITIVES
+#cmakedefine01 HAVE_LIB_ATOMIC_OPS
+#cmakedefine01 HAVE_SYS_SYSCTL_H
+#cmakedefine01 HAVE_SYS_SELECT_H
+#cmakedefine01 HAVE_ALLOCA_H
+#cmakedefine01 MAJOR_IN_SYSMACROS
+#cmakedefine01 MAJOR_IN_MKDEV
+#cmakedefine01 HAVE_VISIBILITY
+#cmakedefine01 HAVE_BIG_ENDIAN
+
+#cmakedefine01 HAVE_EXYNOS
+#cmakedefine01 HAVE_FREEDRENO_KGSL
+#cmakedefine01 HAVE_INTEL
+#cmakedefine01 HAVE_NOUVEAU
+#cmakedefine01 HAVE_RADEON
+#cmakedefine01 HAVE_VC4
+#cmakedefine01 HAVE_VMWGFX
+#cmakedefine01 HAVE_CAIRO
+#cmakedefine01 HAVE_VALGRIND
+
+#endif /* LIBDRM_CONFIG_H */
