@@ -74,9 +74,17 @@
 
 ### PERL
 <br>cd /root/external/perl
-<br>fetch https://github.com/Perl/perl5/archive/refs/heads/blead.zip
-<br>unzip blead.zip
-<br>cd perl5-blead
+<br>fetch https://www.cpan.org/src/5.0/perl-5.44.0.tar.gz
+<br>tar -xvf perl-5.44.0.tar.gz
+<br>cd perl-5.44.0
+<br>fetch https://github.com/SRIIIXI/Phalakam/blob/main/perl/CMakeLists.txt
+<br>mkdir build
+<br>cd build
+<br>cmake ..
+<br>cmake --build .
+<br>cmake --install .
+<br>cd ..
+<br>rm -rf build/
 
 ### OpenSSL
 <br>cd /root/external/curl
