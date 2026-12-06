@@ -1,0 +1,4 @@
+cmake .. -DCMAKE_PREFIX_PATH=/usr/local -DOPENSSL_INSTALL_PREFIX=/usr/local -DZLIB_ROOT=/usr/local -DCMAKE_BUILD_TYPE=Release
+cmake --build .
+cmake --build . --target openssl_install
+cmake --build . --target openssl_clean
