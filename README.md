@@ -253,3 +253,18 @@
 <br>make clean
 <br>cd ..
 <br>rm -rf build/
+
+### wayland-protocol
+<br>cd /root/external/wayland-protocol
+<br>fetch https://gitlab.freedesktop.org/wayland/wayland-protocols/-/releases/1.50/downloads/wayland-protocols-1.50.tar.xz
+<br> tar -xf wayland-protocols-1.50.tar.xz
+<br>cd wayland-protocols-1.50
+<br>fetch https://github.com/SRIIIXI/TreOnzDeskop/blob/main/wayland_protocol/CMakeLists.txt
+<br>mkdir -p build
+<br>cd build
+<br>cmake .. -DCMAKE_INSTALL_PREFIX=/usr/local -DWL_PROTO_VERSION=1.50
+<br>make -j"$(sysctl -n hw.ncpu)"
+<br>make install
+<br>make clean
+<br>cd ..
+<br>rm -rf build/
