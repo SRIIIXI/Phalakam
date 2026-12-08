@@ -1,2 +1,2 @@
-# Phalakam
-Light and lean desktop for FreeBSD in Qt6
+# TreOnz Desktop
+Light and lean desktop for FreeBSD
