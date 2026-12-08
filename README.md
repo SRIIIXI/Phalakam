@@ -1,4 +1,4 @@
-# Light and lean desktop setup for FreeBSD - TreOnz Desktop
+# Light and lean desktop setup for FreeBSD
 <br>This brief handbook describes step by step tasks to build a Wayland desktop for FreeBSD. The goal is to have labwc Window Manager and foot Terminal running. The motivation for this handbook are threefold.
 <br>
 <br>(1) Avoid FreeBSD's ports and package system. FreeBSD's packaging infrastructure have become bloated with unmanageble dependencies over the years.
@@ -95,7 +95,7 @@
 <br>fetch https://www.cpan.org/src/5.0/perl-5.44.0.tar.gz
 <br>tar -xvf perl-5.44.0.tar.gz
 <br>cd perl-5.44.0
-<br>fetch https://github.com/SRIIIXI/Phalakam/blob/main/perl/CMakeLists.txt
+<br>fetch https://github.com/SRIIIXI/TreOnzDeskop/blob/main/perl/CMakeLists.txt
 <br>mkdir build
 <br>cd build
 <br>cmake ..
@@ -109,7 +109,7 @@
 <br>fetch https://github.com/openssl/openssl/archive/refs/heads/master.zip
 <br>unzip master.zip
 <br>cd openssl-master
-<br>fetch https://github.com/SRIIIXI/Phalakam/blob/main/openssl/CMakeLists.txt
+<br>fetch https://github.com/SRIIIXI/TreOnzDeskop/blob/main/openssl/CMakeLists.txt
 <br>mkdir build
 <br>cd build
 <br>cmake .. -DCMAKE_PREFIX_PATH=/usr/local -DOPENSSL_INSTALL_PREFIX=/usr/local -DZLIB_ROOT=/usr/local -DCMAKE_BUILD_TYPE=Release
@@ -152,7 +152,7 @@
 <br>fetch https://github.com/git/git/archive/refs/heads/master.zip
 <br>unzip master.zip
 <br>cd  git-master
-<br>fetch https://github.com/SRIIIXI/Phalakam/blob/main/git/CMakeLists.txt
+<br>fetch https://github.com/SRIIIXI/TreOnzDeskop/blob/main/git/CMakeLists.txt
 <br>mkdir build
 <br>cd build
 <br>cmake -G Ninja .. -DGIT_INSTALL_PREFIX=/usr/local -DZLIB_ROOT=/usr/local -DOPENSSL_ROOT=/usr/local -DCURL_ROOT=/usr/local -DCMAKE_BUILD_TYPE=Release
@@ -166,7 +166,7 @@
 #### Step 1: Build and install the host fourcc table generator (skip if already in /usr/local/bin)
 <br>mkdir -p /root/external/gen_table_fourcc
 <br>cd /root/external/gen_table_fourcc
-<br>fetch https://github.com/SRIIIXI/Phalakam/blob/main/libdrm/gen_table_fourcc.c
+<br>fetch https://github.com/SRIIIXI/TreOnzDeskop/blob/main/libdrm/gen_table_fourcc.c
 <br>cc -O2 -o gen_table_fourcc gen_table_fourcc.c && strip gen_table_fourcc
 <br>install -m 0755 gen_table_fourcc /usr/local/bin/gen_table_fourcc
 #### Step 2: Fetch and verify pristine upstream libdrm 2.4.134
@@ -180,11 +180,11 @@
 #### Step 3: Fetch CMake build layer files into cmake/libdrm (keep third_party/libdrm untouched)
 <br>mkdir -p /root/external/libdrm/cmake/libdrm
 <br>cd /root/external/libdrm/cmake/libdrm
-<br>fetch https://github.com/SRIIIXI/Phalakam/blob/main/libdrm/CMakeLists.txt
-<br>fetch https://github.com/SRIIIXI/Phalakam/blob/main/libdrm/symcheck.sh
-<br>fetch https://github.com/SRIIIXI/Phalakam/blob/main/libdrm/config.h.in
-<br>fetch https://github.com/SRIIIXI/Phalakam/blob/main/libdrm/libdrm.pc.in
-<br>fetch https://github.com/SRIIIXI/Phalakam/blob/main/libdrm/libdrm_amdgpu.pc.in
+<br>fetch https://github.com/SRIIIXI/TreOnzDeskop/blob/main/libdrm/CMakeLists.txt
+<br>fetch https://github.com/SRIIIXI/TreOnzDeskop/blob/main/libdrm/symcheck.sh
+<br>fetch https://github.com/SRIIIXI/TreOnzDeskop/blob/main/libdrm/config.h.in
+<br>fetch https://github.com/SRIIIXI/TreOnzDeskop/blob/main/libdrm/libdrm.pc.in
+<br>fetch https://github.com/SRIIIXI/TreOnzDeskop/blob/main/libdrm/libdrm_amdgpu.pc.in
 <br>chmod +x symcheck.sh
 #### Step 4: Configure, build, test, and install libdrm into /root/external/libdrm/stage
 <br>cd /root/external/libdrm
@@ -202,7 +202,7 @@
 <br>tar -xzf libffi-3.8.3.tar.gz
 <br>cd libffi-3.8.3
 <br>mkdir -p build
-<br>fetch https://github.com/SRIIIXI/Phalakam/blob/main/libffi/CMakeLists.txt
+<br>fetch https://github.com/SRIIIXI/TreOnzDeskop/blob/main/libffi/CMakeLists.txt
 <br>cd build
 <br> cmake .. -DCMAKE_C_COMPILER=clang -DCMAKE_C_FLAGS="-O2 -pipe" -DCMAKE_INSTALL_PREFIX=/usr/local -DCMAKE_BUILD_TYPE=Release
 <br>make -j"$(sysctl -n hw.ncpu)"
@@ -233,6 +233,21 @@
 <br>mkdir -p build
 <br>cd build
 <br>cmake .. -DCMAKE_C_COMPILER=clang -DCMAKE_C_FLAGS="-O2 -pipe" -DCMAKE_INSTALL_PREFIX=/usr/local -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON -DLIBXML2_WITH_PYTHON=OFF -DLIBXML2_WITH_TESTS=OFF -DLIBXML2_WITH_PROGRAMS=OFF -DLIBXML2_WITH_LZMA=OFF -DLIBXML2_WITH_ZLIB=ON
+<br>make -j"$(sysctl -n hw.ncpu)"
+<br>make install
+<br>make clean
+<br>cd ..
+<br>rm -rf build/
+
+### wayland
+<br>cd /root/external/wayland
+<br>fetch https://gitlab.freedesktop.org/wayland/wayland/-/releases/1.26.0/downloads/wayland-1.26.0.tar.xz
+<br>tar -xf wayland-1.26.0.tar.xz
+<br>cd wayland-1.26.0
+<br>fetch https://github.com/SRIIIXI/TreOnzDeskop/blob/main/wayland/CMakeLists.txt
+<br>mkdir -p build
+<br>cd build
+<br>cmake .. -DCMAKE_C_COMPILER=clang -DCMAKE_C_FLAGS="-O2 -pipe" -DCMAKE_INSTALL_PREFIX=/usr/local -DCMAKE_BUILD_TYPE=Release
 <br>make -j"$(sysctl -n hw.ncpu)"
 <br>make install
 <br>make clean
