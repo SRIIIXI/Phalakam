@@ -1,4 +1,12 @@
 # Light and lean desktop setup for FreeBSD
+<br>This brief handbook describes step by step tasks to build a Wayland desktop for FreeBSD. The goal is to have labwc Window Manager and foot Terminal running. The motivation for this handbook are threefold.
+<br>
+<br>(1) Avoid FreeBSD's ports and package system. FreeBSD's packaging infrastructure have become bloated with unmanageble dependencies over the years.
+<br>(2) Every package must be capable of being built using the Clang C compiler only.
+<br>(3) Every package must be built using CMake. If a CMakeLists.txt is provided by upstream that shall be used, or else this project will create one such build file for that package.
+<br>(4) Wherever needed FreeBSD patches shall be created.
+<br>(5) Small tools shall be created instead of pulling in larger dependencies for small one time tasks.
+
 ## FreeBSD setup for display and wireless
 ### Graphics setup
 <br> Install drm-kmod from packages or /usr/ports/graphics/drm-66-kmod from ports
