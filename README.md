@@ -1,5 +1,4 @@
 # Light and lean desktop setup for FreeBSD
----
 ## FreeBSD setup for display and wireless
 ### Graphics setup
 <br> Install drm-kmod from packages or /usr/ports/graphics/drm-66-kmod from ports
