@@ -313,3 +313,18 @@
 <br>make clean
 <br>cd ..
 <br>rm -rf build/
+
+### libevdev
+<br>cd /root/external/libevdev
+<br>fetch https://www.freedesktop.org/software/libevdev/libevdev-1.13.3.tar.xz
+<br>tar -xf libevdev-1.13.3.tar.xz
+<br>cd libevdev-1.13.3
+<br>fetch https://github.com/SRIIIXI/TreOnzDeskop/blob/main/libevdev/CMakeLists.txt
+<br>mkdir -p build
+<br>cd build
+<br>cmake .. -DCMAKE_C_COMPILER=clang -DCMAKE_C_FLAGS="-O2 -pipe" -DCMAKE_INSTALL_PREFIX=/usr/local -DCMAKE_BUILD_TYPE=Release
+<br>make -j"$(sysctl -n hw.ncpu)"
+<br>make install
+<br>make clean
+<br>cd ..
+<br>rm -rf build/
