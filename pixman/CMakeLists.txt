@@ -37,12 +37,26 @@ int main(void) {
 }
 " HAVE_GCC_ATOMIC_BUILTINS)
 
+check_c_source_compiles("
+static __thread int tls_var = 0;
+int main(void) {
+    tls_var = 42;
+    return tls_var;
+}
+" HAVE_GNU_TLS)
+
+check_c_source_compiles("
+static _Thread_local int tls_var = 0;
+int main(void) {
+    tls_var = 42;
+    return tls_var;
+}
+" HAVE_C11_TLS)
+
 set(GEN_DIR "${CMAKE_CURRENT_BINARY_DIR}/generated")
 file(MAKE_DIRECTORY "${GEN_DIR}")
 
-# Generate config.h in GEN_DIR and source root
-set(CONFIG_H_GEN "${GEN_DIR}/config.h")
-set(CONFIG_H_SRC "${CMAKE_CURRENT_SOURCE_DIR}/config.h")
+set(PIXMAN_SUBDIR "${CMAKE_CURRENT_SOURCE_DIR}/pixman")
 
 set(_CFG_CONTENT
 "#pragma once
@@ -92,14 +106,26 @@ if(HAVE_GCC_ATOMIC_BUILTINS)
     string(APPEND _CFG_CONTENT "#define HAVE_GCC_ATOMIC_BUILTINS 1\n")
 endif()
 
+if(HAVE_GNU_TLS)
+    string(APPEND _CFG_CONTENT "#define TLS __thread\n")
+elseif(HAVE_C11_TLS)
+    string(APPEND _CFG_CONTENT "#define TLS _Thread_local\n")
+else()
+    string(APPEND _CFG_CONTENT "#define PIXMAN_NO_TLS 1\n")
+endif()
+
 # Disable inline asm / SIMD blocks unless explicitly enabled; portable C fast paths remain active
 string(APPEND _CFG_CONTENT "#define PIXMAN_NO_INLINE_ASM 1\n")
 
-file(WRITE "${CONFIG_H_GEN}" "${_CFG_CONTENT}")
-file(WRITE "${CONFIG_H_SRC}" "${_CFG_CONTENT}")
+# Write pixman-config.h and config.h across expected include locations
+file(WRITE "${GEN_DIR}/pixman-config.h" "${_CFG_CONTENT}")
+file(WRITE "${CMAKE_CURRENT_SOURCE_DIR}/pixman-config.h" "${_CFG_CONTENT}")
+file(WRITE "${PIXMAN_SUBDIR}/pixman-config.h" "${_CFG_CONTENT}")
+
+file(WRITE "${GEN_DIR}/config.h" "${_CFG_CONTENT}")
+file(WRITE "${CMAKE_CURRENT_SOURCE_DIR}/config.h" "${_CFG_CONTENT}")
 
 # Generate pixman/pixman-version.h
-set(PIXMAN_SUBDIR "${CMAKE_CURRENT_SOURCE_DIR}/pixman")
 set(PIXMAN_VER_GEN "${GEN_DIR}/pixman-version.h")
 set(PIXMAN_VER_SRC "${PIXMAN_SUBDIR}/pixman-version.h")
 

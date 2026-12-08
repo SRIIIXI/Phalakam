@@ -268,3 +268,18 @@
 <br>make clean
 <br>cd ..
 <br>rm -rf build/
+
+### pixman
+<br>cd /root/external/pixman
+<br>fetch https://www.cairographics.org/releases/pixman-0.46.4.tar.gz
+<br>tar -xzvf pixman-0.46.4.tar.gz
+<br>cd pixman-0.46.4
+<br>fetch https://github.com/SRIIIXI/TreOnzDeskop/blob/main/pixman/CMakeLists.txt
+<br>mkdir -p build
+<br>cd build
+<br>cmake .. -DCMAKE_C_COMPILER=clang -DCMAKE_C_FLAGS="-O2 -pipe" -DCMAKE_INSTALL_PREFIX=/usr/local -DCMAKE_BUILD_TYPE=Release
+<br>make -j"$(sysctl -n hw.ncpu)"
+<br>make install
+<br>make clean
+<br>cd ..
+<br>rm -rf build/
