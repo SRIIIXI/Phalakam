@@ -348,3 +348,18 @@
 <br>chmod +x /usr/local/etc/rc.d/seatd
 <br>sysrc seatd_enable="YES"
 <br>service seatd start
+
+### libinput
+<br>cd /root/external/libinput
+<br>fetch https://gitlab.freedesktop.org/libinput/libinput/-/archive/1.27.0/libinput-1.27.0.tar.gz
+<br>tar -xvf libinput-1.27.0.tar.gz
+<br>cd libinput-1.27.0
+<br>fetch https://github.com/SRIIIXI/TreOnzDeskop/blob/main/libinput/CMakeLists.txt
+<br>mkdir -p build
+<br>cd build
+<br>cmake .. -DCMAKE_C_COMPILER=clang -DCMAKE_C_FLAGS="-O2 -pipe" -DCMAKE_INSTALL_PREFIX=/usr/local -DCMAKE_BUILD_TYPE=Release
+<br>make -j"$(sysctl -n hw.ncpu)"
+<br>make install
+<br>make clean
+<br>cd ..
+<br>rm -rf build/

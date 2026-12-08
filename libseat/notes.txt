@@ -1,0 +1,10 @@
+Configurable /etc/rc.conf Variables
+seatd_enable ("YES" / "NO"): Enables or disables the service at boot.
+
+seatd_group (default "video"): Group granted access to /var/run/seatd.sock via -g (ensure your compositor user belongs to this group).
+
+seatd_loglevel (default "info"): Verbosity passed to -l (silent, error, info, debug).
+
+seatd_sock (default "/var/run/seatd.sock"): Socket path cleaned up on start/stop.
+
+(Note: If your /usr/local/bin/seatd binary uses a slightly different flag name for group or socket path, check seatd -h first and adjust command_args accordingly.)
