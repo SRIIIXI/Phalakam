@@ -344,6 +344,7 @@
 <br>cd ..
 <br>rm -rf build/
 <br>cd /usr/local/etc/rc.d/
+<br>fetch https://github.com/SRIIIXI/TreOnzDeskop/blob/main/libseat/seatd.sh
 <br>chmod +x /usr/local/etc/rc.d/seatd
 <br>sysrc seatd_enable="YES"
 <br>service seatd start
