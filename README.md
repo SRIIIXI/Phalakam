@@ -1,14 +1,16 @@
-# FreeBSD setup for display and wireless
-## Graphics setup
+# Light and lean desktop setup for FreeBSD
+---
+## FreeBSD setup for display and wireless
+### Graphics setup
 <br> Install drm-kmod from packages or /usr/ports/graphics/drm-66-kmod from ports
 <br> Prefer ports if possible
 
-## Bluetooth firmware
+### Bluetooth firmware
 <br>Intel Bluetooth: pkg install iwmbt-firmware (or build comms/iwmbt-firmware from Ports).
 <br>Realtek Bluetooth: pkg install rtlbt-firmware (or build comms/rtlbt-firmware from Ports).
 <br>Broadcom BCM2033: Load ubtbcmfw via kldload ubtbcmfw (or ubtbcmfw_load="YES" in /boot/loader.conf).
 
-## rc.conf
+### rc.conf
 <br><b>#Disable iwx interface when using Intel Wi-Fi otherwise it gets in race condition with iwlwifi</b>
 <br><b>#Adjust the wireless interface names as per your machine</b>
 <br><b>#Adjust the kld_list= line for Intel or NVIDIA</b>
@@ -29,7 +31,7 @@
 <br>dumpdev="NO"
 <br>kld_list="amdgpu"
 
-## wpa_supplicant.conf
+### wpa_supplicant.conf
 <br>ctrl_interface=/var/run/wpa_supplicant
 <br>ctrl_interface_group=wheel
 <br>eapol_version=2
@@ -41,22 +43,22 @@
 <br>        psk=<b>[Your PSK]</b>
 <br>}
 
-## loader.conf
+### loader.conf
 <br>security.bsd.allow_destructive_dtrace=0
 <br>if_iwlwifi_load="YES"
 <br><b>#Adjust the wireless interface names as per your machine</b>
 
-## External Pacakage build staging
+### External Pacakage build staging
 <br>To be staged in /root/external
 <br>For example for building CMake create the path /root/external/cmake
 <br>Create the per package directories
 
-## Enforce Clang as the system compiler
+### Enforce Clang as the system compiler
 <br>CC=clang
 <br>CXX=clang++
 <br>CPP=clang-cpp
 
-## CMake
+### CMake
 <br>cd /root/external/cmake
 <br>fetch https://github.com/Kitware/CMake/releases/download/v4.5.1/cmake-4.5.1.tar.gz
 <br>tar -zxvf cmake-4.5.1.tar.gz
@@ -66,7 +68,7 @@
 <br>make install
 <br>make clean
 
-## Zlib
+### Zlib
 <br>cd /root/external/zlib
 <br>fetch https://github.com/madler/zlib/archive/refs/heads/develop.zip
 <br>unzip develop.zip
@@ -80,7 +82,7 @@
 <br>cd ..
 <br>rm -rf build/
 
-## PERL
+### PERL
 <br>cd /root/external/perl
 <br>fetch https://www.cpan.org/src/5.0/perl-5.44.0.tar.gz
 <br>tar -xvf perl-5.44.0.tar.gz
@@ -94,7 +96,7 @@
 <br>cd ..
 <br>rm -rf build/
 
-## OpenSSL
+### OpenSSL
 <br>cd /root/external/curl
 <br>fetch https://github.com/openssl/openssl/archive/refs/heads/master.zip
 <br>unzip master.zip
@@ -109,7 +111,7 @@
 <br>cd ..
 <br>rm -rf build/
 
-## CURL
+### CURL
 <br>cd /root/external/curl
 <br>fetch https://github.com/curl/curl/archive/refs/heads/master.zip
 <br>unzip master.zip
@@ -123,7 +125,7 @@
 <br>cd ..
 <br>rm -rf build/
 
-## Ninja
+### Ninja
 <br>cd /root/external/ninja
 <br>fetch https://github.com/ninja-build/ninja/archive/refs/heads/master.zip
 <br>unzip master.zip
@@ -137,7 +139,7 @@
 <br>cd ..
 <br>rm -rf build/
 
-## Git
+### Git
 <br>cd /root/external/git
 <br>fetch https://github.com/git/git/archive/refs/heads/master.zip
 <br>unzip master.zip
@@ -152,22 +154,22 @@
 <br>cd ..
 <br>rm -rf build/
 
-## libdrm
-### Step 1: Build and install the host fourcc table generator (skip if already in /usr/local/bin)
+### libdrm
+#### Step 1: Build and install the host fourcc table generator (skip if already in /usr/local/bin)
 <br>mkdir -p /root/external/gen_table_fourcc
 <br>cd /root/external/gen_table_fourcc
 <br>fetch https://github.com/SRIIIXI/Phalakam/blob/main/libdrm/gen_table_fourcc.c
 <br>cc -O2 -o gen_table_fourcc gen_table_fourcc.c && strip gen_table_fourcc
 <br>install -m 0755 gen_table_fourcc /usr/local/bin/gen_table_fourcc
-### Step 2: Fetch and verify pristine upstream libdrm 2.4.134
+#### Step 2: Fetch and verify pristine upstream libdrm 2.4.134
 <br>mkdir -p /root/external/libdrm/third_party
 <br>cd /root/external/libdrm/third_party
 <br>fetch https://dri.freedesktop.org/libdrm/libdrm-2.4.134.tar.xz
 <br>sha256 libdrm-2.4.134.tar.xz
 <br>
-### Expected SHA256: ac5e74d157830eb8bee44c6a6bf3ad49774ef0dd2a72bdad74a8f20308b52a95
+#### Expected SHA256: ac5e74d157830eb8bee44c6a6bf3ad49774ef0dd2a72bdad74a8f20308b52a95
 <br>tar xf libdrm-2.4.134.tar.xz && mv libdrm-2.4.134 libdrm
-### Step 3: Fetch CMake build layer files into cmake/libdrm (keep third_party/libdrm untouched)
+#### Step 3: Fetch CMake build layer files into cmake/libdrm (keep third_party/libdrm untouched)
 <br>mkdir -p /root/external/libdrm/cmake/libdrm
 <br>cd /root/external/libdrm/cmake/libdrm
 <br>fetch https://github.com/SRIIIXI/Phalakam/blob/main/libdrm/CMakeLists.txt
@@ -176,17 +178,17 @@
 <br>fetch https://github.com/SRIIIXI/Phalakam/blob/main/libdrm/libdrm.pc.in
 <br>fetch https://github.com/SRIIIXI/Phalakam/blob/main/libdrm/libdrm_amdgpu.pc.in
 <br>chmod +x symcheck.sh
-### Step 4: Configure, build, test, and install libdrm into /root/external/libdrm/stage
+#### Step 4: Configure, build, test, and install libdrm into /root/external/libdrm/stage
 <br>cd /root/external/libdrm
 <br>cmake -G Ninja -S cmake/libdrm -B build/libdrm -DLIBDRM_SRC_DIR=/root/external/libdrm/third_party/libdrm -DLIBDRM_FOURCC_TOOL=/usr/local/bin/gen_table_fourcc -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/root/external/libdrm/stage
 <br>cmake --build build/libdrm
 <br>ctest --test-dir build/libdrm
 <br>cmake --install build/libdrm
-### Step 5: Verify pkg-config output
+#### Step 5: Verify pkg-config output
 <br>find /root/external/libdrm/stage -maxdepth 4 | sort
 <br>PKG_CONFIG_PATH=/root/external/libdrm/stage/libdata/pkgconfig pkg-config --cflags --libs libdrm
 
-## libffi
+### libffi
 <br>cd /root/external/libffi
 <br>fetch -o libffi.tar.gz https://github.com/libffi/libffi/releases/download/v3.8.3/libffi-3.8.3.tar.gz
 <br>tar -xzf libffi-3.8.3.tar.gz
@@ -201,7 +203,7 @@
 <br>cd ..
 <br>rm -rf build/
 
-## expat
+### expat
 <br>cd /root/external/expat
 <br>fetch https://github.com/libexpat/libexpat/releases/download/R_2_11_0/expat-2.11.0.tar.gz
 <br>tar -xvxf expat-2.11.0.tar.gz
@@ -215,7 +217,7 @@
 <br>cd ..
 <br>rm -rf build/
 
-## libxml2
+### libxml2
 <br>cd /root/external/libxml2
 <br>fetch https://gitlab.gnome.org/GNOME/libxml2/-/archive/v2.15.4/libxml2-v2.15.4.zip
 <br>unzip libxml2-v2.15.4.zip
