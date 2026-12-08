@@ -284,12 +284,27 @@
 <br>cd ..
 <br>rm -rf build/
 
-### pixman
+### xkbcommon
 <br>cd /root/external/xkbcommon
 <br>fetch https://github.com/xkbcommon/libxkbcommon/archive/refs/tags/xkbcommon-1.13.2.tar.gz
 <br>tar -xvf xkbcommon-1.13.2.tar.gz
 <br>cd libxkbcommon-xkbcommon-1.13.2
 <br>fetch https://github.com/SRIIIXI/TreOnzDeskop/blob/main/xkbcommon/CMakeLists.txt
+<br>mkdir -p build
+<br>cd build
+<br>cmake .. -DCMAKE_C_COMPILER=clang -DCMAKE_C_FLAGS="-O2 -pipe" -DCMAKE_INSTALL_PREFIX=/usr/local -DCMAKE_BUILD_TYPE=Release
+<br>make -j"$(sysctl -n hw.ncpu)"
+<br>make install
+<br>make clean
+<br>cd ..
+<br>rm -rf build/
+
+### mtdev
+<br>cd /root/external/mtdev
+<br>fetch https://bitmath.org/code/mtdev/mtdev-1.1.7.tar.bz2
+<br>tar -xf mtdev-1.1.7.tar.bz2
+<br>cd mtdev-1.1.7
+<br>fetch https://github.com/SRIIIXI/TreOnzDeskop/blob/main/mtdev/CMakeLists.txt
 <br>mkdir -p build
 <br>cd build
 <br>cmake .. -DCMAKE_C_COMPILER=clang -DCMAKE_C_FLAGS="-O2 -pipe" -DCMAKE_INSTALL_PREFIX=/usr/local -DCMAKE_BUILD_TYPE=Release
