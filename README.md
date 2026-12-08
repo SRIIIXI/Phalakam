@@ -328,3 +328,22 @@
 <br>make clean
 <br>cd ..
 <br>rm -rf build/
+
+### libseat
+<br>cd /root/external/libseat
+<br>fetch https://git.sr.ht/~kennylevinsen/seatd/archive/0.9.1.tar.gz
+<br>tar -xf 0.9.1.tar.gz
+<br> cd seatd-0.9.1
+<br>fetch https://github.com/SRIIIXI/TreOnzDeskop/blob/main/libseat/CMakeLists.txt
+<br>mkdir -p build
+<br>cd build
+<br>cmake .. -DCMAKE_C_COMPILER=clang -DCMAKE_C_FLAGS="-O2 -pipe" -DCMAKE_INSTALL_PREFIX=/usr/local -DCMAKE_BUILD_TYPE=Release
+<br>make -j"$(sysctl -n hw.ncpu)"
+<br>make install
+<br>make clean
+<br>cd ..
+<br>rm -rf build/
+<br>cd /usr/local/etc/rc.d/
+<br>chmod +x /usr/local/etc/rc.d/seatd
+<br>sysrc seatd_enable="YES"
+<br>service seatd start

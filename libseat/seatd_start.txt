@@ -1,0 +1,3 @@
+chmod +x /usr/local/etc/rc.d/seatd
+sysrc seatd_enable="YES"
+service seatd start
