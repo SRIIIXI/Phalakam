@@ -283,3 +283,18 @@
 <br>make clean
 <br>cd ..
 <br>rm -rf build/
+
+### pixman
+<br>cd /root/external/xkbcommon
+<br>fetch https://github.com/xkbcommon/libxkbcommon/archive/refs/tags/xkbcommon-1.13.2.tar.gz
+<br>tar -xvf xkbcommon-1.13.2.tar.gz
+<br>cd libxkbcommon-xkbcommon-1.13.2
+<br>fetch https://github.com/SRIIIXI/TreOnzDeskop/blob/main/xkbcommon/CMakeLists.txt
+<br>mkdir -p build
+<br>cd build
+<br>cmake .. -DCMAKE_C_COMPILER=clang -DCMAKE_C_FLAGS="-O2 -pipe" -DCMAKE_INSTALL_PREFIX=/usr/local -DCMAKE_BUILD_TYPE=Release
+<br>make -j"$(sysctl -n hw.ncpu)"
+<br>make install
+<br>make clean
+<br>cd ..
+<br>rm -rf build/
