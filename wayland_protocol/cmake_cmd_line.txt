@@ -1,0 +1,1 @@
+cmake .. -DCMAKE_INSTALL_PREFIX=/usr/local -DWL_PROTO_VERSION=1.50
