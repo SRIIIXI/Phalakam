@@ -47,7 +47,8 @@
 <br>if_iwlwifi_load="YES"
 <br><b>#Adjust the wireless interface names as per your machine</b>
 
-### External Pacakage build staging
+---
+## External Pacakage build staging
 <br>To be staged in /root/external
 <br>For example for building CMake create the path /root/external/cmake
 <br>Create the per package directories
