@@ -15,9 +15,9 @@
 <br>tar -xvf freebsd-drm-kmod-6.6.25-drm_v6.6.25_9_GH0.tar.gz
 <br>Depending on your GPU type now pull the CMakeLists.txt
 <br>For AMD GPU
-<br>fetch https://github.com/SRIIIXI/TreOnzDeskop/blob/main/drm-kmod/amd/CMakeLists.txt
+<br>fetch https://github.com/SRIIIXI/TreOnzDeskop/raw/refs/heads/main/drm-kmod/amd/CMakeLists.txt
 <br>For Intel GPU
-<br>fetch https://github.com/SRIIIXI/TreOnzDeskop/blob/main/drm-kmod/intel/CMakeLists.txt
+<br>fetch https://github.com/SRIIIXI/TreOnzDeskop/raw/refs/heads/main/drm-kmod/intel/CMakeLists.txt
 <br>mkdir build
 <br>cd build
 <br>cmake .. -DCMAKE_BUILD_TYPE=Release
