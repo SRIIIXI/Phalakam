@@ -7,35 +7,6 @@
 <br>(4) Wherever needed FreeBSD patches shall be created.
 <br>(5) Small tools shall be created instead of pulling in larger dependencies for small one time tasks.
 
-## FreeBSD setup for display and wireless
-### Graphics setup
-<br>cd /root/external/drm-66-kmod
-<br> fetch https://codeload.github.com/freebsd/drm-kmod/tar.gz/drm_v6.6.25_9?dummy=/freebsd-drm-kmod-6.6.25-drm_v6.6.25_9_GH0.tar.gz
-<br>cd drm-kmod-drm_v6.6.25_9
-<br>tar -xvf freebsd-drm-kmod-6.6.25-drm_v6.6.25_9_GH0.tar.gz
-<br>Depending on your GPU type now pull the CMakeLists.txt
-<br>For AMD GPU
-<br>fetch https://github.com/SRIIIXI/TreOnzDeskop/raw/refs/heads/main/drm-kmod/amd/CMakeLists.txt
-<br>For Intel GPU
-<br>fetch https://github.com/SRIIIXI/TreOnzDeskop/raw/refs/heads/main/drm-kmod/intel/CMakeLists.txt
-<br>mkdir build
-<br>cd build
-<br>cmake .. -DCMAKE_BUILD_TYPE=Release
-<br><b>AMD Specific</b>
-<br>make install_amdgpu
-<br>Alternatively
-<br>cp /root/external/drm-66-kmod/drm-kmod-drm_v6.6.25_9/amd/amdgpu/amdgpu.ko /boot/modules/amdgpu.ko
-<br>sysrc kld_list+=amdgpu
-<br><b>Intel Specific</b>
-<br>make install_i915kms
-<br>Alternatively
-<br>cp /root/external/drm-66-kmod/drm-kmod-drm_v6.6.25_9/i915/i915kms.ko /boot/modules/i915kms.ko
-<br># sysrc kld_list+=i915kms
-<br>cd ..
-<br>rm -rf build
-<br>NVIDIA users are advised build direct from ports or install from packages
-
-
 ### Bluetooth firmware
 <br><u>Bluetooth setup has no build task. We just need binary files</u>
 <br>Intel Bluetooth: pkg install iwmbt-firmware (or build comms/iwmbt-firmware from Ports).
@@ -101,6 +72,34 @@
 <br>make
 <br>make install
 <br>make clean
+
+## FreeBSD setup for display and wireless
+### Graphics setup
+<br>cd /root/external/drm-66-kmod
+<br> fetch https://codeload.github.com/freebsd/drm-kmod/tar.gz/drm_v6.6.25_9?dummy=/freebsd-drm-kmod-6.6.25-drm_v6.6.25_9_GH0.tar.gz
+<br>tar -xvf freebsd-drm-kmod-6.6.25-drm_v6.6.25_9_GH0.tar.gz
+<br>cd drm-kmod-drm_v6.6.25_9
+<br>Depending on your GPU type now pull the CMakeLists.txt
+<br>For AMD GPU
+<br>fetch https://github.com/SRIIIXI/TreOnzDeskop/raw/refs/heads/main/drm-kmod/amd/CMakeLists.txt
+<br>For Intel GPU
+<br>fetch https://github.com/SRIIIXI/TreOnzDeskop/raw/refs/heads/main/drm-kmod/intel/CMakeLists.txt
+<br>mkdir build
+<br>cd build
+<br>cmake .. -DCMAKE_BUILD_TYPE=Release
+<br><b>AMD Specific</b>
+<br>make install_amdgpu
+<br>Alternatively
+<br>cp /root/external/drm-66-kmod/drm-kmod-drm_v6.6.25_9/amd/amdgpu/amdgpu.ko /boot/modules/amdgpu.ko
+<br>sysrc kld_list+=amdgpu
+<br><b>Intel Specific</b>
+<br>make install_i915kms
+<br>Alternatively
+<br>cp /root/external/drm-66-kmod/drm-kmod-drm_v6.6.25_9/i915/i915kms.ko /boot/modules/i915kms.ko
+<br># sysrc kld_list+=i915kms
+<br>cd ..
+<br>rm -rf build
+<br>NVIDIA users are advised build direct from ports or install from packages
 
 ### Zlib
 <br>cd /root/external/zlib
