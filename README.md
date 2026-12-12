@@ -24,8 +24,8 @@
 <br>Broadcom BCM2033: Load ubtbcmfw via kldload ubtbcmfw (or ubtbcmfw_load="YES" in /boot/loader.conf).
 
 ### rc.conf
-<br><b>Commonly available Intel and Realtek cards have driver out of the box<b>
-<br><b>Example for Intel Wifi<b>
+<br><b>Commonly available Intel and Realtek cards have driver out of the box</b>
+<br><b>Example for Intel Wifi</b>
 <br>Disable iwx interface when using Intel Wi-Fi otherwise it gets in race condition with iwlwifi
 <br>devmatch_blocklist="if_iwx
 <br>Adjust the wireless interface names as per your machine
