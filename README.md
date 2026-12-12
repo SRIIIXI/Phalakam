@@ -61,7 +61,7 @@
 ### loader.conf
 <br>security.bsd.allow_destructive_dtrace=0
 <br>if_iwlwifi_load="YES"
-<br><b>#Adjust the wireless interface names as per your machine</b>
+<br><b>Adjust the wireless interface names as per your machine</b>
 
 ---
 ## External Pacakage build staging
