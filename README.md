@@ -1,4 +1,4 @@
-# Light and lean desktop setup for FreeBSD
+# Light and lean desktop setup for FreeBSD 15.1
 <br>This brief handbook describes step by step tasks to build a Wayland desktop for FreeBSD. The goal is to have labwc Window Manager and foot Terminal running. The motivation for this handbook are threefold.
 <br>
 <br>(1) Avoid FreeBSD's ports and package system. FreeBSD's packaging infrastructure have become bloated with unmanageble dependencies over the years.
