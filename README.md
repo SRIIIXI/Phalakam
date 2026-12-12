@@ -7,6 +7,16 @@
 <br>(4) Wherever needed FreeBSD patches shall be created.
 <br>(5) Small tools shall be created instead of pulling in larger dependencies for small one time tasks.
 
+## FreeBSD setup for display and wireless
+### Graphics setup
+<br>pkg install drm-66-kmod
+<br><b>AMD Specific</b>
+<br>sysrc kld_list+=amdgpu or sysrc kld_list+=radeonkms depending on GPU
+<br><b>Intel Specific</b>
+<br>ysrc kld_list+=i915kms
+<br><b>NVIDIA specific</b>
+<br>sysrc kld_list+=nvidia-drm
+
 ### Bluetooth firmware
 <br><u>Bluetooth setup has no build task. We just need binary files</u>
 <br>Intel Bluetooth: pkg install iwmbt-firmware (or build comms/iwmbt-firmware from Ports).
@@ -14,6 +24,8 @@
 <br>Broadcom BCM2033: Load ubtbcmfw via kldload ubtbcmfw (or ubtbcmfw_load="YES" in /boot/loader.conf).
 
 ### rc.conf
+<br><b>Commonly available Intel and Realtek cards have driver out of the box<b>
+<br><b>Example for Intel Wifi<b>
 <br><b>#Disable iwx interface when using Intel Wi-Fi otherwise it gets in race condition with iwlwifi</b>
 <br><b>#Adjust the wireless interface names as per your machine</b>
 <br><b>#Adjust the kld_list= line for Intel or NVIDIA</b>
@@ -72,16 +84,6 @@
 <br>make
 <br>make install
 <br>make clean
-
-## FreeBSD setup for display and wireless
-### Graphics setup
-<br>pkg install drm-66-kmod
-<br><b>AMD Specific</b>
-<br>sysrc kld_list+=amdgpu or sysrc kld_list+=radeonkms depending on GPU
-<br><b>Intel Specific</b>
-<br>ysrc kld_list+=i915kms
-<br><b>NVIDIA specific</b>
-<br>sysrc kld_list+=nvidia-drm
 
 ### Zlib
 <br>cd /root/external/zlib
