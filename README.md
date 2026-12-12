@@ -87,6 +87,7 @@
 <br>Create the per package directories
 
 ### Enforce Clang as the system compiler
+<br> Put the following lines in /etc/make.conf
 <br>CC=clang
 <br>CXX=clang++
 <br>CPP=clang-cpp
