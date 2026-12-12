@@ -26,9 +26,9 @@
 ### rc.conf
 <br><b>Commonly available Intel and Realtek cards have driver out of the box<b>
 <br><b>Example for Intel Wifi<b>
-<br><b>#Disable iwx interface when using Intel Wi-Fi otherwise it gets in race condition with iwlwifi</b>
-<br><b>#Adjust the wireless interface names as per your machine</b>
-<br><b>#Adjust the kld_list= line for Intel or NVIDIA</b>
+<br>Disable iwx interface when using Intel Wi-Fi otherwise it gets in race condition with iwlwifi
+<br>devmatch_blocklist="if_iwx
+<br>Adjust the wireless interface names as per your machine
 <br>
 <br>devmatch_blocklist="if_iwx"
 <br>clear_tmp_enable="YES"
