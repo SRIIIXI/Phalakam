@@ -75,31 +75,13 @@
 
 ## FreeBSD setup for display and wireless
 ### Graphics setup
-<br>cd /root/external/drm-66-kmod
-<br> fetch https://codeload.github.com/freebsd/drm-kmod/tar.gz/drm_v6.6.25_9?dummy=/freebsd-drm-kmod-6.6.25-drm_v6.6.25_9_GH0.tar.gz
-<br>tar -xvf freebsd-drm-kmod-6.6.25-drm_v6.6.25_9_GH0.tar.gz
-<br>cd drm-kmod-drm_v6.6.25_9
-<br>Depending on your GPU type now pull the CMakeLists.txt
-<br>For AMD GPU
-<br>fetch https://github.com/SRIIIXI/TreOnzDeskop/raw/refs/heads/main/drm-kmod/amd/CMakeLists.txt
-<br>For Intel GPU
-<br>fetch https://github.com/SRIIIXI/TreOnzDeskop/raw/refs/heads/main/drm-kmod/intel/CMakeLists.txt
-<br>mkdir build
-<br>cd build
-<br>cmake .. -DCMAKE_BUILD_TYPE=Release
+<br>pkg install drm-66-kmod
 <br><b>AMD Specific</b>
-<br>make install_amdgpu
-<br>Alternatively
-<br>cp /root/external/drm-66-kmod/drm-kmod-drm_v6.6.25_9/amd/amdgpu/amdgpu.ko /boot/modules/amdgpu.ko
-<br>sysrc kld_list+=amdgpu
+<br>sysrc kld_list+=amdgpu or sysrc kld_list+=radeonkms depending on GPU
 <br><b>Intel Specific</b>
-<br>make install_i915kms
-<br>Alternatively
-<br>cp /root/external/drm-66-kmod/drm-kmod-drm_v6.6.25_9/i915/i915kms.ko /boot/modules/i915kms.ko
-<br># sysrc kld_list+=i915kms
-<br>cd ..
-<br>rm -rf build
-<br>NVIDIA users are advised build direct from ports or install from packages
+<br>ysrc kld_list+=i915kms
+<br><b>NVIDIA specific</b>
+<br>sysrc kld_list+=nvidia-drm
 
 ### Zlib
 <br>cd /root/external/zlib
